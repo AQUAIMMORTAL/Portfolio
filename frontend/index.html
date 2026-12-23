@@ -1,1 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // A browser refresh should reopen the portfolio from its landing page, not restore
+    // a section hash or the previous scroll position. Normal in-site navigation is untouched.
+    (() => {
+      const navigation = performance.getEntriesByType('navigation')[0];
+      if (!navigation || navigation.type !== 'reload') return;
 
+      try {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (location.hash) {
+          history.replaceState(null, document.title, location.pathname + location.search);
+        }
+      } catch (_) {}
+
+      const resetToLanding = () => {
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        if (document.body) document.body.scrollTop = 0;
+      };
+
+      document.addEventListener('DOMContentLoaded', resetToLanding, { once: true });
+      window.addEventListener('pageshow', resetToLanding, { once: true });
+      requestAnimationFrame(() => requestAnimationFrame(resetToLanding));
+    })();
+  </script>
+  <meta name="theme-color" content="#050b08" />
+  <title>Ankit Raj | AI & Full-Stack Developer Portfolio</title>
+  
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Ankit Raj | AI & Full-Stack Developer Portfolio" />
+  <meta name="description" content="Official portfolio of Ankit Raj — B.Tech CSE student at Galgotias University specializing in AI Agents, LangChain, FastAPI, React, and offline-first PWAs." />
+  <meta name="keywords" content="Ankit Raj, AI Agents, LangChain, FastAPI, React, PostgreSQL, Firebase, Galgotias University, Portfolio, Software Developer" />
+  <meta name="author" content="Ankit Raj" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+  <!-- Open Graph / Facebook / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ankit Raj — Engineering Portfolio" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Ankit Raj | AI & Full-Stack Developer Portfolio" />
+  <meta property="og:description" content="Explore Ankit Raj's portfolio — AI Agents, LangChain, FastAPI, React, and offline-first PWAs." />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ankit Raj | AI & Full-Stack Developer Portfolio" />
+  <meta name="twitter:description" content="Explore Ankit Raj's portfolio — AI Agents, LangChain, FastAPI, React, and offline-first PWAs." />
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Ankit Raj",
+        "jobTitle": "AI & Full-Stack Developer",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Galgotias University"
+        },
+        "sameAs": [
+          "https://github.com/Ankit-8081",
+          "https://www.linkedin.com/in/ankit-raj"
+        ],
+        "knowsAbout": [
+          "AI Agents",
+          "LangChain",
+          "Google Gemini API",
+          "FastAPI",
+          "React",
+          "PostgreSQL",
+          "Firebase",
+          "Data Structures & Algorithms"
+        ],
+        "description": "Computer Science & Engineering student at Galgotias University building AI agent systems, full-stack platforms, and offline-first PWAs."
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <link rel="stylesheet" href="/src/styles/interactive-enhancements.css" />
+</head>
+<body class="space-portfolio experience-mode-pending">
+  <aside id="experience-choice" class="experience-choice" tabindex="-1" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="experience-choice-title" aria-describedby="experience-choice-description">
+    <div id="perspective-grid-mount" class="perspective-grid-mount" aria-hidden="true"></div>
+    <div id="interactive-particles-mount" class="interactive-particles-mount" aria-hidden="true"></div>
+    <div class="experience-choice-panel">
+      <h1 id="experience-choice-title">Ankit <em>Raj</em></h1>
+      <p id="experience-choice-description" class="experience-choice-role">AI &amp; Full-Stack <span>Developer</span></p>
+      <div class="experience-choice-grid">
+        <div id="animation-mode-mount" class="experience-choice-card-mount"></div>
+        <button id="choose-normal" class="experience-choice-card experience-choice-card-normal" type="button" aria-label="Professional">
+          <div id="professional-liquid-metal-mount" aria-hidden="true"></div>
+          <span class="experience-choice-icon" aria-hidden="true">▤</span>
+          <span class="experience-choice-card-title">Professional</span>
+          <span class="experience-choice-card-action" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+  <!-- ThreeUI PerformanceGauges Speedometer Pure Circular Onload Screen -->
+  <aside
+    id="onload-speedometer"
+    class="speedometer-onload-overlay"
+    aria-label="Loading Diagnostics"
+    aria-hidden="false"
+  >
+    <div class="speedometer-circular-stage">
+      <iframe
+        id="speedometer-iframe"
+        src="/landing-pages/speedometer.html"
+        data-src="/landing-pages/speedometer.html"
+        title="ThreeUI Performance Gauges Speedometer"
+        loading="eager"
+      ></iframe>
+    </div>
+
+</aside>
+
+  <a class="skip-link" href="#work">Skip to selected work</a>
+  <div class="universe" id="universe" aria-hidden="true"><div class="universe-darkness"></div></div>
+
+
+  <header class="space-header">
+    <a class="space-signature" href="#top" aria-label="Ankit Raj — back to the beginning">
+      Ankit <span>Raj</span>
+    </a>
+    <nav class="space-nav glass-dock" aria-label="Main navigation">
+      <a class="dock-item" href="#top" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9 21v-7h6v7"/></svg><span class="dock-tooltip" aria-hidden="true">Home</span></a>
+      <a class="dock-item" href="#work" aria-label="Work" title="Work"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></svg><span class="dock-tooltip" aria-hidden="true">Work</span></a>
+      <a class="dock-item" href="#about" aria-label="Experience" title="Experience"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="dock-tooltip" aria-hidden="true">Experience</span></a>
+      <a class="dock-item" href="#stack-frontend" aria-label="Skills" title="Skills"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3-9 5 9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span class="dock-tooltip" aria-hidden="true">Skills</span></a>
+      <a class="dock-item" href="#education" aria-label="Education" title="Education"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/></svg><span class="dock-tooltip" aria-hidden="true">Education</span></a>
+      <a class="dock-item" href="#certifications" aria-label="Certifications" title="Certifications"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="m8.5 12-1 9 4.5-2.5 4.5 2.5-1-9"/></svg><span class="dock-tooltip" aria-hidden="true">Certifications</span></a>
+      <a class="dock-item" href="#contact" aria-label="Contact" title="Contact"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span class="dock-tooltip" aria-hidden="true">Contact</span></a>
+    </nav>
+    <div class="space-header-actions">
+      <div id="sun-moon-theme-toggle-mount" class="sun-moon-theme-toggle-mount"></div>
+      <button id="experience-mode-toggle" class="experience-mode-toggle" type="button" data-mode="normal" aria-label="Switch to Animation mode" aria-pressed="false" hidden>
+        <span class="experience-mode-toggle__surface" aria-hidden="true">
+          <svg class="experience-mode-toggle__icon experience-mode-toggle__icon--animate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle class="em-orbit" cx="12" cy="12" r="9" stroke-dasharray="14 8" />
+            <path class="em-star" d="M12 5.2 13.5 9.5 17.8 11 13.5 12.5 12 16.8 10.5 12.5 6.2 11 10.5 9.5Z" />
+            <circle class="em-dot" cx="17.8" cy="6.2" r="1.15" fill="currentColor" stroke="none" />
+          </svg>
+          <svg class="experience-mode-toggle__icon experience-mode-toggle__icon--pro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="3.5" y="4" width="7" height="7" rx="1.6" />
+            <rect x="13.5" y="4" width="7" height="7" rx="1.6" />
+            <rect x="3.5" y="13.5" width="7" height="6.5" rx="1.6" />
+            <rect x="13.5" y="13.5" width="7" height="6.5" rx="1.6" />
+          </svg>
+        </span>
+        <span class="experience-mode-tooltip" aria-hidden="true">Animation Mode</span>
+      </button>
+      <button id="menu-toggle" class="menu-icon-toggle" type="button" aria-label="Open menu" title="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+    <div id="dawn-ai-button-mount" class="dawn-ai-button-mount"></div>
+  </header>
+  <dialog id="mobile-menu" class="mobile-menu" aria-labelledby="menu-title">
+    <div class="mobile-menu-top"><span id="menu-title">Explore</span><button id="menu-close" type="button" aria-label="Close menu">Close ×</button></div>
+    <nav aria-label="Mobile navigation">
+      <a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9 21v-7h6v7"/></svg><span>The beginning</span></a>
+      <a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></svg><span>Selected work</span></a>
+      <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Experience</span></a>
+      <a href="#stack-frontend"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3-9 5 9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Skills</span></a>
+      <a href="#certifications"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="m8.5 12-1 9 4.5-2.5 4.5 2.5-1-9"/></svg><span>Certifications</span></a>
+      <a href="#education"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/></svg><span>Education</span></a>
+      <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Contact</span></a>
+    </nav>
+  </dialog>
+  <main id="portfolio"><section class="space-intro" id="top"><div class="intro-identity"><p class="space-kicker">AI &amp; FULL-STACK DEVELOPER</p><h1>Ankit <em>Raj</em></h1><p>AI agents, full-stack systems, and offline-first web apps.</p><a href="mailto:ankrajzm@gmail.com">Get in touch ↗</a></div></section></main>
+  <button class="terminal-launch" data-dialog="terminal" type="button" aria-label="Open developer terminal" aria-keyshortcuts="`"><span aria-hidden="true">>_</span> <span>Dev terminal</span></button>
+  <noscript><p class="space-noscript">The animated journey needs JavaScript. Contact Ankit Raj at <a href="mailto:ankrajzm@gmail.com">ankrajzm@gmail.com</a> or visit <a href="https://github.com/Ankit-8081">GitHub</a>.</p></noscript>
+  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/components/InteractiveInit.js"></script>
+</body>
+</html>
