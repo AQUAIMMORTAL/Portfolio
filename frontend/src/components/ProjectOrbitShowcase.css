@@ -1,0 +1,1384 @@
+/* Project orbit showcase — 3D tilted orbital plane inspired by VengeanceUI SolarSystem. */
+.project-orbit-showcase-mount,
+.project-orbit-showcase {
+  width: 100%;
+  min-width: 0;
+}
+
+.project-orbit-showcase {
+  --active-project-accent: #70dfa1;
+  --project-orbit-radius-1: clamp(64px, 7.5vw, 90px);
+  --project-orbit-radius-2: clamp(102px, 12.2vw, 146px);
+  --project-orbit-radius-3: clamp(140px, 17vw, 204px);
+  --project-orbit-radius-4: clamp(178px, 22vw, 264px);
+  --project-orbit-radius-5: clamp(216px, 27vw, 324px);
+  color: #edf8f1;
+  background: #050706;
+  border: 1px solid rgba(112, 223, 161, .13);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025), 0 22px 60px rgba(0,0,0,.18);
+}
+
+.project-orbit-universe {
+  position: relative;
+  padding: 25px clamp(12px, 2vw, 28px) 12px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 51%, rgba(0, 222, 181, .055), transparent 36%),
+    radial-gradient(ellipse at 14% 0%, rgba(112, 223, 161, .035), transparent 40%),
+    #050706;
+}
+
+.project-orbit-heading {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  max-width: min(1680px, 100%);
+  margin: 0 auto;
+  padding-inline: clamp(4px, 1vw, 12px);
+}
+
+.project-orbit-eyebrow,
+.project-orbit-live,
+.project-orbit-counter,
+.project-orbit-detail-badge,
+.project-orbit-detail-grid h4,
+.project-orbit-highlights h4,
+.project-orbit-tech-section h4 {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+.project-orbit-eyebrow {
+  color: #a8efc1;
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+.project-orbit-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #8ba99a;
+  font-size: .59rem;
+  white-space: nowrap;
+}
+
+.project-orbit-live i,
+.project-orbit-category i {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--active-project-accent, #70dfa1);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--active-project-accent, #70dfa1) 75%, transparent);
+}
+
+.project-orbit-stage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: min(1680px, 100%);
+  height: clamp(440px, 42vw, 660px);
+  min-height: 430px;
+  margin: 0 auto;
+  perspective: 1400px;
+  overflow: visible;
+}
+
+.project-orbit-nebula {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(82vw, 1080px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background:
+    radial-gradient(circle, rgba(0, 221, 177, .11) 0%, rgba(0, 204, 162, .055) 23%, transparent 65%);
+  filter: blur(14px);
+}
+
+.project-orbit-stars {
+  position: absolute;
+  inset: 3%;
+  pointer-events: none;
+  opacity: .55;
+  background-image:
+    radial-gradient(circle at 8% 38%, rgba(0,245,212,.85) 0 1px, transparent 2px),
+    radial-gradient(circle at 17% 64%, rgba(160,135,255,.65) 0 1px, transparent 2px),
+    radial-gradient(circle at 29% 22%, rgba(255,255,255,.6) 0 1px, transparent 2px),
+    radial-gradient(circle at 39% 74%, rgba(112,223,161,.68) 0 1px, transparent 2px),
+    radial-gradient(circle at 52% 14%, rgba(166,141,255,.7) 0 1px, transparent 2px),
+    radial-gradient(circle at 68% 30%, rgba(117,193,255,.8) 0 1px, transparent 2px),
+    radial-gradient(circle at 78% 70%, rgba(245,195,107,.72) 0 1px, transparent 2px),
+    radial-gradient(circle at 90% 47%, rgba(0,245,212,.58) 0 1px, transparent 2px),
+    radial-gradient(circle at 88% 20%, rgba(255,255,255,.55) 0 1px, transparent 2px);
+}
+
+.project-orbit-plane {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100%, 1120px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotateX(65deg) rotateY(-10deg);
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+.project-orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--orbit-radius) + var(--orbit-radius));
+  height: calc(var(--orbit-radius) + var(--orbit-radius));
+  border: 1px dashed rgba(160, 181, 170, .17);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 18px rgba(255,255,255,.008), inset 0 0 20px rgba(255,255,255,.006);
+  pointer-events: none;
+}
+
+.project-orbit-ring--1 { border-color: rgba(0, 229, 192, .19); }
+.project-orbit-ring--1, .project-orbit-path--1 { --orbit-radius: var(--project-orbit-radius-1); }
+.project-orbit-ring--2, .project-orbit-path--2 { --orbit-radius: var(--project-orbit-radius-2); }
+.project-orbit-ring--3, .project-orbit-path--3 { --orbit-radius: var(--project-orbit-radius-3); }
+.project-orbit-ring--4, .project-orbit-path--4 { --orbit-radius: var(--project-orbit-radius-4); }
+.project-orbit-ring--5, .project-orbit-path--5 { --orbit-radius: var(--project-orbit-radius-5); }
+
+.project-orbit-path {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  animation: project-orbit-revolution var(--orbit-duration, 40s) linear infinite;
+  animation-delay: var(--orbit-delay, 0s);
+  will-change: transform;
+  pointer-events: none;
+}
+
+
+
+.project-orbit-node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  width: max-content;
+  max-width: min(190px, 37vw);
+  min-height: 43px;
+  padding: 7px 14px 7px 9px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 999px;
+  color: #f0f4f1;
+  background: rgba(9, 10, 11, .9);
+  box-shadow: 0 5px 22px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .045);
+  transform: translate(-50%, -50%) rotateY(10deg) rotateX(-65deg);
+  animation: project-orbit-billboard var(--orbit-duration, 40s) linear infinite;
+  animation-delay: var(--orbit-delay, 0s);
+  cursor: pointer;
+  pointer-events: auto;
+  white-space: nowrap;
+  transition: border-color .22s ease, color .22s ease, background-color .22s ease, box-shadow .22s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.project-orbit-node:hover,
+.project-orbit-node:focus-visible {
+  outline: none;
+  border-color: var(--node-accent, #70dfa1);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--node-accent, #70dfa1) 15%, transparent), 0 0 20px color-mix(in srgb, var(--node-accent, #70dfa1) 28%, transparent);
+}
+
+.project-orbit-node.is-active {
+  border-color: color-mix(in srgb, var(--node-accent, #70dfa1) 85%, white);
+  color: #fff;
+  background: color-mix(in srgb, var(--node-accent, #70dfa1) 12%, #080c0a);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--node-accent, #70dfa1) 21%, transparent), 0 0 25px color-mix(in srgb, var(--node-accent, #70dfa1) 24%, transparent), inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+.project-orbit-node-mark {
+  display: inline-grid;
+  flex: 0 0 25px;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  color: var(--node-accent, #70dfa1);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--node-accent, #70dfa1) 28%, transparent));
+}
+
+.project-orbit-node-name {
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  font: 650 .83rem/1.2 var(--font-sans, Inter, sans-serif);
+  text-overflow: ellipsis;
+}
+
+.project-orbit-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(78px, 10vw, 112px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(0, 220, 180, .62);
+  border-radius: 50%;
+  color: #00e0c0;
+  background: radial-gradient(circle at 36% 27%, #061b19, #030908 70%);
+  box-shadow: 0 0 0 1px rgba(0, 220, 180, .13), 0 0 38px rgba(0, 220, 180, .18), inset 0 2px 11px rgba(255,255,255,.035);
+  transform: translate(-50%, -50%);
+}
+
+.project-orbit-core-halo {
+  position: absolute;
+  inset: -13px;
+  border: 1px solid rgba(0, 220, 180, .17);
+  border-radius: 50%;
+  box-shadow: 0 0 25px rgba(0, 220, 180, .08);
+  animation: project-orbit-core-pulse 3.6s ease-in-out infinite alternate;
+}
+
+.project-orbit-core-mark {
+  color: #cbfff3;
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -.08em;
+}
+
+.project-orbit-core-rule {
+  width: 20px;
+  height: 2px;
+  margin-top: 6px;
+  border-radius: 5px;
+  background: #00dfbd;
+}
+
+.project-orbit-core-label {
+  margin-top: 6px;
+  color: #71cdb8;
+  font: 600 .43rem/1.1 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: .12em;
+}
+
+.project-orbit-index-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(100% - 48px, 1080px);
+  margin: 0 auto 12px;
+  color: #8fbea0;
+  font: 650 .62rem/1.4 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.project-orbit-project-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: min(100% - 48px, 1080px);
+  margin: 0 auto 30px;
+}
+
+.project-orbit-index-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  gap: 9px;
+  padding: 11px 12px;
+  border: 1px solid rgba(164, 205, 179, .14);
+  border-radius: 10px;
+  color: #a9c7b5;
+  background: rgba(224, 255, 236, .025);
+  text-align: left;
+  font-size: .76rem;
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.project-orbit-index-item > span:first-child {
+  flex: 0 0 auto;
+  color: var(--node-accent, #70dfa1);
+  font: 700 .63rem/1 var(--font-mono, ui-monospace, monospace);
+}
+
+.project-orbit-index-title {
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-orbit-index-item.is-active {
+  border-color: color-mix(in srgb, var(--node-accent, #70dfa1) 45%, transparent);
+  color: #f2fff6;
+  background: color-mix(in srgb, var(--node-accent, #70dfa1) 9%, transparent);
+}
+
+.project-orbit-index-item:hover,
+.project-orbit-index-item:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--node-accent, #70dfa1) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.project-orbit-detail {
+  min-width: 0;
+  margin: 0 clamp(12px, 2vw, 28px) clamp(20px, 3vw, 38px);
+  padding: clamp(20px, 3vw, 38px);
+  border: 1px solid rgba(112, 223, 161, .16);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--active-project-accent, #70dfa1) 7%, transparent), transparent 52%),
+    linear-gradient(150deg, rgba(14, 28, 20, .82), rgba(4, 12, 8, .9));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035), 0 15px 42px rgba(0, 0, 0, .12);
+  animation: project-orbit-detail-enter .3s ease both;
+}
+
+.project-orbit-detail-topline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-orbit-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: #a6c9b4;
+  font: 600 .65rem/1.65 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.project-orbit-category i {
+  width: 6px;
+  height: 6px;
+}
+
+.project-orbit-counter {
+  flex: 0 0 auto;
+  color: #759b84;
+  font-size: .65rem;
+}
+
+.project-orbit-detail-badge {
+  margin: 25px 0 8px;
+  color: var(--active-project-accent, #70dfa1);
+  font-size: .61rem;
+  font-weight: 750;
+}
+
+.project-orbit-detail h3 {
+  margin: 0;
+  color: #f2fff6;
+  font-size: clamp(2rem, 3.8vw, 3.45rem);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.project-orbit-tagline {
+  margin: 12px 0 17px;
+  color: color-mix(in srgb, var(--active-project-accent, #70dfa1) 87%, white);
+  font-size: clamp(1rem, 1.45vw, 1.22rem);
+  font-weight: 650;
+  line-height: 1.55;
+}
+
+.project-orbit-overview {
+  margin: 0;
+  color: #c1d9ca;
+  font-size: .92rem;
+  line-height: 1.78;
+}
+
+.project-orbit-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 25px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(164, 205, 179, .13);
+}
+
+.project-orbit-detail-grid section { min-width: 0; }
+
+.project-orbit-detail-grid h4,
+.project-orbit-highlights h4,
+.project-orbit-tech-section h4 {
+  margin: 0 0 10px;
+  color: #9de4b5;
+  font-size: .62rem;
+  font-weight: 750;
+}
+
+.project-orbit-detail-grid p {
+  margin: 0;
+  color: #a9c7b5;
+  font-size: .8rem;
+  line-height: 1.72;
+}
+
+.project-orbit-scope-note {
+  margin: 17px 0 0;
+  padding: 12px 14px;
+  border-left: 2px solid var(--active-project-accent, #70dfa1);
+  color: #aac9b6;
+  background: rgba(240, 255, 246, .035);
+  font-size: .77rem;
+  line-height: 1.7;
+}
+
+.project-orbit-highlights { margin-top: 22px; }
+.project-orbit-highlights ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.project-orbit-highlights li { position: relative; padding-left: 16px; color: #afcdb9; font-size: .8rem; line-height: 1.65; }
+.project-orbit-highlights li::before {
+  position: absolute;
+  top: .65em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  content: "";
+  background: var(--active-project-accent, #70dfa1);
+  box-shadow: 0 0 9px var(--active-project-accent, #70dfa1);
+}
+
+.project-orbit-tech-section { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(164, 205, 179, .13); }
+.project-orbit-tech-list { display: flex; flex-wrap: wrap; gap: 7px; }
+.project-orbit-tech-list span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 5px 9px;
+  border: 1px solid rgba(140, 211, 164, .19);
+  border-radius: 8px;
+  color: #c0e2cc;
+  background: rgba(225, 255, 237, .035);
+  font-size: .69rem;
+  line-height: 1.3;
+}
+
+.project-orbit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.project-orbit-primary-action,
+.project-orbit-secondary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 42px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: .79rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.project-orbit-primary-action { border: 1px solid var(--active-project-accent, #70dfa1); color: #06170d; background: var(--active-project-accent, #70dfa1); }
+.project-orbit-secondary-action { border: 1px solid rgba(157, 213, 176, .25); color: #d7f0df; background: rgba(223, 255, 236, .035); }
+.project-orbit-primary-action:hover,
+.project-orbit-secondary-action:hover { transform: translateY(-2px); }
+.project-orbit-primary-action:focus-visible,
+.project-orbit-secondary-action:focus-visible { outline: 2px solid #b6f8cc; outline-offset: 3px; }
+
+@keyframes project-orbit-revolution {
+  from { transform: rotateZ(0deg) translateX(var(--orbit-radius)); }
+  to { transform: rotateZ(360deg) translateX(var(--orbit-radius)); }
+}
+@keyframes project-orbit-billboard {
+  from { transform: translate(-50%, -50%) rotateZ(0deg) rotateY(10deg) rotateX(-65deg); }
+  to { transform: translate(-50%, -50%) rotateZ(-360deg) rotateY(10deg) rotateX(-65deg); }
+}
+@keyframes project-orbit-core-pulse {
+  from { transform: scale(.96); opacity: .55; }
+  to { transform: scale(1.06); opacity: 1; }
+}
+@keyframes project-orbit-detail-enter {
+  from { opacity: .5; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 759px) {
+  .project-orbit-showcase {
+    --project-orbit-radius-1: clamp(35px, 9.5vw, 48px);
+    --project-orbit-radius-2: clamp(53px, 14.5vw, 68px);
+    --project-orbit-radius-3: clamp(71px, 19.5vw, 88px);
+    --project-orbit-radius-4: clamp(89px, 24.5vw, 108px);
+    --project-orbit-radius-5: clamp(107px, 29.5vw, 128px);
+  }
+  .project-orbit-universe { padding: 20px 8px 4px; }
+  .project-orbit-stage { height: clamp(410px, 108vw, 510px); min-height: 390px; }
+  .project-orbit-plane {
+    width: 100%;
+    transform: translate(-50%, -50%) rotateX(65deg) rotateY(-8deg) scale(.98);
+  }
+  .project-orbit-node {
+    min-height: 34px;
+    gap: 5px;
+    padding: 4px 7px 4px 5px;
+    max-width: min(132px, 34vw);
+  }
+  .project-orbit-node-mark { flex-basis: 21px; width: 21px; height: 21px; }
+  .project-orbit-node-name { font-size: .71rem; }
+  .project-orbit-core { width: 77px; }
+  .project-orbit-index-header,
+  .project-orbit-project-index {
+    width: calc(100% - 24px);
+  }
+  .project-orbit-index-header { font-size: .56rem; }
+  .project-orbit-project-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 20px;
+  }
+  .project-orbit-index-item { justify-content: flex-start; font-size: .72rem; padding: 10px; }
+  .project-orbit-detail { margin: 0 10px 18px; padding: 18px; border-radius: 16px; }
+  .project-orbit-detail h3 { font-size: clamp(2rem, 9vw, 3rem); }
+  .project-orbit-detail-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+
+@media (max-width: 380px) {
+  .project-orbit-heading { align-items: flex-start; flex-wrap: wrap; }
+  .project-orbit-live { font-size: .52rem; }
+  .project-orbit-showcase {
+    --project-orbit-radius-1: 34px;
+    --project-orbit-radius-2: 49px;
+    --project-orbit-radius-3: 64px;
+    --project-orbit-radius-4: 79px;
+    --project-orbit-radius-5: 94px;
+  }
+  .project-orbit-stage { height: 395px; min-height: 395px; }
+  .project-orbit-plane { transform: translate(-50%, -50%) rotateX(65deg) rotateY(-8deg) scale(.98); }
+  .project-orbit-node { max-width: 31vw; min-height: 32px; gap: 4px; padding: 4px 6px 4px 4px; }
+  .project-orbit-node-mark { flex-basis: 18px; width: 18px; height: 18px; }
+  .project-orbit-node-name { font-size: .58rem; }
+  .project-orbit-index-item { gap: 6px; padding: 8px 7px; font-size: .64rem; }
+  .project-orbit-core { width: 70px; }
+  .project-orbit-core-mark { font-size: 1.4rem; }
+  .project-orbit-core-label { font-size: .38rem; }
+  .project-orbit-category { font-size: .56rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-orbit-path,
+  .project-orbit-node,
+  .project-orbit-core-halo,
+  .project-orbit-detail {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Full-screen project universe: no embedded dashboard/list content below the planets. */
+#work.space-work.space-section {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100svh !important;
+  min-height: 100svh !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+#work .work-wide-content,
+#work .space-content.work-wide-content {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 100svh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+#work .space-content > .space-kicker,
+#work #work-title,
+#work .section-intro {
+  display: none !important;
+}
+
+#work .project-orbit-showcase-mount {
+  width: 100% !important;
+  height: 100svh !important;
+  min-height: 100svh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#work .project-orbit-showcase {
+  --project-orbit-radius-1: clamp(58px, min(7vw, 9svh), 90px);
+  --project-orbit-radius-2: clamp(94px, min(12vw, 15svh), 144px);
+  --project-orbit-radius-3: clamp(130px, min(17vw, 22svh), 205px);
+  --project-orbit-radius-4: clamp(166px, min(22vw, 28svh), 265px);
+  --project-orbit-radius-5: clamp(202px, min(26vw, 34svh), 324px);
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100svh !important;
+  min-height: 100svh !important;
+  max-height: 100svh !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  box-shadow: none !important;
+}
+
+#work .project-orbit-universe {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: max(18px, env(safe-area-inset-top)) clamp(12px, 2vw, 30px) max(14px, env(safe-area-inset-bottom)) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+#work .project-orbit-heading {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 1500px !important;
+  margin-inline: auto !important;
+}
+
+#work .project-orbit-stage {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+}
+
+#work .project-orbit-plane {
+  width: min(100%, 1120px, 76svh) !important;
+  max-width: none !important;
+}
+
+#work .project-orbit-nebula {
+  width: min(75vw, 76svh, 760px) !important;
+}
+
+.project-orbit-modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483000 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  padding: clamp(12px, 2.5vw, 32px) !important;
+  overflow: hidden !important;
+  overscroll-behavior: contain !important;
+  box-sizing: border-box !important;
+  background: rgba(0, 5, 2, .78) !important;
+  -webkit-backdrop-filter: blur(15px) saturate(120%) !important;
+  backdrop-filter: blur(15px) saturate(120%) !important;
+}
+
+.project-orbit-modal {
+  position: relative !important;
+  z-index: 2147483001 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: min(100%, 1000px) !important;
+  max-width: 1000px !important;
+  max-height: min(88vh, 860px) !important;
+  max-height: min(88dvh, 860px) !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid color-mix(in srgb, var(--active-project-accent, #70dfa1) 42%, rgba(255,255,255,.12)) !important;
+  border-radius: 24px !important;
+  color: #eaf8ef !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--active-project-accent, #70dfa1) 15%, transparent), transparent 50%),
+    linear-gradient(145deg, #0b1b12, #050a07 72%) !important;
+  box-shadow: 0 35px 110px rgba(0,0,0,.7), 0 0 45px color-mix(in srgb, var(--active-project-accent, #70dfa1) 10%, transparent) !important;
+  animation: project-orbit-modal-enter .22s ease-out both;
+}
+
+.project-orbit-modal-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 62px;
+  padding: 12px clamp(18px, 3vw, 34px);
+  border-bottom: 1px solid rgba(167, 211, 181, .13);
+  background: rgba(1, 8, 4, .42);
+}
+
+.project-orbit-modal-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: #9dc9ac;
+  font: 650 .67rem/1.6 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.project-orbit-modal-dot {
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--active-project-accent, #70dfa1);
+  box-shadow: 0 0 13px var(--active-project-accent, #70dfa1);
+}
+
+.project-orbit-modal-close {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid rgba(190, 222, 199, .2);
+  border-radius: 10px;
+  color: #dcf0e2;
+  background: rgba(255,255,255,.04);
+  cursor: pointer;
+}
+
+.project-orbit-modal-close:hover,
+.project-orbit-modal-close:focus-visible {
+  outline: none;
+  border-color: var(--active-project-accent, #70dfa1);
+  background: color-mix(in srgb, var(--active-project-accent, #70dfa1) 10%, transparent);
+}
+
+.project-orbit-modal-scroll {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  padding: clamp(22px, 3.2vw, 42px);
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  touch-action: pan-y !important;
+  scrollbar-color: rgba(125, 194, 146, .5) rgba(255,255,255,.035);
+}
+
+.project-orbit-modal-scroll .project-orbit-detail-badge {
+  margin: 0 0 10px !important;
+  color: var(--active-project-accent, #70dfa1) !important;
+  font: 650 .68rem/1.6 var(--font-mono, ui-monospace, monospace) !important;
+  letter-spacing: .13em !important;
+  text-transform: uppercase !important;
+}
+
+.project-orbit-modal-scroll > h2 {
+  margin: 0 !important;
+  color: #f1fff5 !important;
+  font-size: clamp(2.35rem, 6vw, 4.4rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -.055em !important;
+  text-shadow: none !important;
+  overflow-wrap: anywhere !important;
+}
+
+.project-orbit-modal-scroll .project-orbit-tagline {
+  margin: 14px 0 18px !important;
+  color: color-mix(in srgb, var(--active-project-accent, #70dfa1) 88%, white) !important;
+  font-size: clamp(1.08rem, 2vw, 1.4rem) !important;
+  line-height: 1.5 !important;
+  font-weight: 650 !important;
+}
+
+.project-orbit-modal-scroll .project-orbit-overview {
+  margin: 0 !important;
+  color: #cadbd0 !important;
+  font-size: clamp(.96rem, 1.3vw, 1.06rem) !important;
+  line-height: 1.8 !important;
+}
+
+.project-orbit-modal-scroll .project-orbit-detail-grid {
+  margin-top: 28px !important;
+  padding-top: 24px !important;
+  gap: clamp(20px, 4vw, 46px) !important;
+}
+
+.project-orbit-modal-scroll .project-orbit-detail-grid h3,
+.project-orbit-modal-scroll .project-orbit-highlights h3,
+.project-orbit-modal-scroll .project-orbit-tech-section h3 {
+  margin: 0 0 12px !important;
+  color: #a8e8bb !important;
+  font: 700 .68rem/1.6 var(--font-mono, ui-monospace, monospace) !important;
+  letter-spacing: .13em !important;
+  text-transform: uppercase !important;
+  text-shadow: none !important;
+}
+
+.project-orbit-modal-scroll .project-orbit-detail-grid p {
+  margin: 0 !important;
+  color: #b6cdbd !important;
+  font-size: .92rem !important;
+  line-height: 1.8 !important;
+}
+
+.project-orbit-modal-scroll .project-orbit-scope-note {
+  margin-top: 18px !important;
+  color: #bdcfc3 !important;
+}
+
+.project-orbit-modal-scroll .project-orbit-highlights {
+  margin-top: 26px !important;
+}
+
+.project-orbit-modal-scroll .project-orbit-highlights ul {
+  gap: 10px !important;
+}
+
+.project-orbit-modal-scroll .project-orbit-highlights li {
+  color: #bdd2c4 !important;
+  font-size: .9rem !important;
+  line-height: 1.75 !important;
+}
+
+.project-orbit-modal-scroll .project-orbit-tech-section {
+  margin-top: 26px !important;
+  padding-top: 22px !important;
+}
+
+.project-orbit-modal-scroll .project-orbit-tech-list span {
+  color: #d4e8da !important;
+  font-size: .76rem !important;
+}
+
+.project-orbit-modal-scroll .project-orbit-actions {
+  margin-top: 30px !important;
+}
+
+@keyframes project-orbit-modal-enter {
+  from { opacity: 0; transform: translateY(10px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 759px) {
+  #work .project-orbit-showcase {
+    --project-orbit-radius-1: 40px;
+    --project-orbit-radius-2: 61px;
+    --project-orbit-radius-3: 82px;
+    --project-orbit-radius-4: 103px;
+    --project-orbit-radius-5: 124px;
+  }
+
+  #work .project-orbit-universe {
+    padding: max(68px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom)) !important;
+  }
+
+  #work .project-orbit-heading {
+    align-items: flex-start !important;
+    flex-wrap: wrap !important;
+    gap: 7px 12px !important;
+  }
+
+  #work .project-orbit-eyebrow { font-size: .66rem !important; }
+  #work .project-orbit-live { font-size: .52rem !important; }
+  #work .project-orbit-stage { height: clamp(380px, 74svh, 520px) !important; min-height: 360px !important; }
+
+  #work .project-orbit-plane {
+    width: min(100%, 76svh) !important;
+    transform: translate(-50%, -50%) rotateX(65deg) rotateY(-8deg) scale(.98) !important;
+  }
+
+  .project-orbit-modal-backdrop {
+    place-items: center !important;
+    padding: 10px !important;
+  }
+
+  .project-orbit-modal {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 92vh !important;
+    max-height: 92dvh !important;
+    border-radius: 17px !important;
+  }
+
+  .project-orbit-modal-header { min-height: 56px; padding: 10px 13px; }
+  .project-orbit-modal-eyebrow { font-size: .55rem; letter-spacing: .08em; }
+  .project-orbit-modal-close { min-height: 38px; padding: 7px 9px; }
+  .project-orbit-modal-scroll { padding: 22px 18px 26px; }
+  .project-orbit-modal-scroll > h2 { font-size: clamp(2rem, 10vw, 3rem) !important; }
+  .project-orbit-modal-scroll .project-orbit-detail-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-orbit-modal,
+  .project-orbit-core-halo { animation: none !important; }
+}
+
+/* Collision-spacing correction: eight wide responsive orbital lanes scaled to screen width. */
+#work .project-orbit-showcase {
+  --project-orbit-radius-1: clamp(72px, min(7.5vw, 16svh), 124px);
+  --project-orbit-radius-2: clamp(110px, min(12.2vw, 24svh), 202px);
+  --project-orbit-radius-3: clamp(148px, min(17vw, 32svh), 280px);
+  --project-orbit-radius-4: clamp(186px, min(21.8vw, 40svh), 358px);
+  --project-orbit-radius-5: clamp(224px, min(26.6vw, 48svh), 436px);
+  --project-orbit-radius-6: clamp(262px, min(31.4vw, 56svh), 514px);
+  --project-orbit-radius-7: clamp(300px, min(36.2vw, 64svh), 592px);
+  --project-orbit-radius-8: clamp(338px, min(41vw, 72svh), 670px);
+}
+
+#work .project-orbit-plane {
+  width: min(100%, 1540px) !important;
+}
+
+#work .project-orbit-ring--6,
+#work .project-orbit-path--6 {
+  --orbit-radius: var(--project-orbit-radius-6);
+}
+#work .project-orbit-ring--7,
+#work .project-orbit-path--7 {
+  --orbit-radius: var(--project-orbit-radius-7);
+}
+#work .project-orbit-ring--8,
+#work .project-orbit-path--8 {
+  --orbit-radius: var(--project-orbit-radius-8);
+}
+
+#work .project-orbit-ring--1,
+#work .project-orbit-ring--2,
+#work .project-orbit-ring--3,
+#work .project-orbit-ring--4,
+#work .project-orbit-ring--5,
+#work .project-orbit-ring--6,
+#work .project-orbit-ring--7,
+#work .project-orbit-ring--8 {
+  border-color: rgba(158, 191, 172, .15);
+  border-style: solid;
+}
+
+#work .project-orbit-ring--8 {
+  border-color: rgba(112, 223, 161, .42) !important;
+  box-shadow: 0 0 18px rgba(112, 223, 161, .12);
+}
+
+#work .project-orbit-path.is-flagship-lane {
+  z-index: 12;
+}
+
+#work .project-orbit-node.is-flagship-node {
+  min-height: 44px;
+  padding: 6px 13px 6px 8px;
+  border-color: color-mix(in srgb, var(--node-accent, #70dfa1) 75%, #ffffff) !important;
+  box-shadow:
+    0 10px 28px rgba(16, 185, 129, .24),
+    0 0 0 2px rgba(112, 223, 161, .22) !important;
+}
+
+#work .project-orbit-node.is-flagship-node .project-orbit-node-name {
+  font-weight: 750;
+}
+
+#work .project-orbit-node {
+  max-width: min(210px, 18vw);
+  min-height: 38px;
+  gap: 7px;
+  padding: 5px 11px 5px 8px;
+}
+
+#work .project-orbit-node-name {
+  font-size: .74rem;
+  letter-spacing: -.015em;
+}
+
+@media (max-width: 759px) {
+  #work .project-orbit-showcase {
+    --project-orbit-radius-1: 38px;
+    --project-orbit-radius-2: 51px;
+    --project-orbit-radius-3: 64px;
+    --project-orbit-radius-4: 77px;
+    --project-orbit-radius-5: 90px;
+    --project-orbit-radius-6: 103px;
+    --project-orbit-radius-7: 116px;
+    --project-orbit-radius-8: 129px;
+  }
+
+  #work .project-orbit-plane {
+    width: min(100%, 430px) !important;
+    transform: translate(-50%, -50%) rotateX(52deg) rotateY(-5deg) scale(1) !important;
+  }
+
+  #work .project-orbit-node {
+    max-width: min(124px, 31vw);
+    min-height: 32px;
+    gap: 4px;
+    padding: 4px 6px 4px 5px;
+  }
+
+  #work .project-orbit-node-mark {
+    flex-basis: 19px;
+    width: 19px;
+    height: 19px;
+  }
+
+  #work .project-orbit-node-name {
+    font-size: .61rem;
+  }
+}
+
+@media (max-width: 380px) {
+  #work .project-orbit-showcase {
+    --project-orbit-radius-1: 29px;
+    --project-orbit-radius-2: 41px;
+    --project-orbit-radius-3: 53px;
+    --project-orbit-radius-4: 65px;
+    --project-orbit-radius-5: 77px;
+    --project-orbit-radius-6: 89px;
+    --project-orbit-radius-7: 101px;
+    --project-orbit-radius-8: 113px;
+  }
+
+  #work .project-orbit-plane {
+    width: min(100%, 360px) !important;
+    transform: translate(-50%, -50%) rotateX(49deg) rotateY(-4deg) scale(1) !important;
+  }
+
+  #work .project-orbit-node {
+    max-width: 30vw;
+    min-height: 30px;
+    gap: 3px;
+    padding: 3px 5px 3px 4px;
+  }
+
+  #work .project-orbit-node-mark {
+    flex-basis: 16px;
+    width: 16px;
+    height: 16px;
+  }
+
+  #work .project-orbit-node-name {
+    font-size: .56rem;
+  }
+}
+
+/* Compact FDE software-engineering core icon; keep the planets as the focal point. */
+#work .project-orbit-core {
+  width: clamp(56px, 5.5vw, 68px) !important;
+  border-color: rgba(0, 220, 180, .48) !important;
+  box-shadow:
+    0 0 0 1px rgba(0, 220, 180, .08),
+    0 0 24px rgba(0, 220, 180, .12),
+    inset 0 2px 8px rgba(255, 255, 255, .025) !important;
+}
+
+#work .project-orbit-core-mark {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #8ef7df !important;
+  font-size: 1rem !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+}
+
+#work .project-orbit-core-halo {
+  inset: -8px !important;
+  border-color: rgba(0, 220, 180, .13) !important;
+  box-shadow: 0 0 16px rgba(0, 220, 180, .06) !important;
+}
+
+#work .project-orbit-core-label {
+  margin-top: 4px !important;
+  color: #75cbb8 !important;
+  font-size: .34rem !important;
+  letter-spacing: .08em !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 759px) {
+  #work .project-orbit-core {
+    width: 54px !important;
+  }
+  #work .project-orbit-core-mark svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+@media (max-width: 380px) {
+  #work .project-orbit-core {
+    width: 48px !important;
+  }
+  #work .project-orbit-core-mark svg {
+    width: 17px;
+    height: 17px;
+  }
+  #work .project-orbit-core-label {
+    font-size: .3rem !important;
+  }
+}
+
+/* Light theme adaptation: align Project Orbit with the white-and-emerald portfolio palette. */
+html:not([data-appearance="dark"]) #work .project-orbit-showcase,
+html[data-appearance="light"] #work .project-orbit-showcase {
+  color: #183b28 !important;
+  background: #f5faf6 !important;
+  border-color: rgba(22, 131, 75, .16) !important;
+  box-shadow: none !important;
+}
+
+html:not([data-appearance="dark"]) #work .project-orbit-universe,
+html[data-appearance="light"] #work .project-orbit-universe {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(22, 131, 75, .085), transparent 44%),
+    radial-gradient(ellipse at 14% 0%, rgba(112, 223, 161, .14), transparent 44%),
+    radial-gradient(ellipse at 86% 90%, rgba(13, 148, 136, .08), transparent 46%),
+    linear-gradient(180deg, #ffffff 0%, #f5faf6 54%, #eef7f0 100%) !important;
+}
+
+html:not([data-appearance="dark"]) #work .project-orbit-eyebrow,
+html[data-appearance="light"] #work .project-orbit-eyebrow {
+  color: #16834b !important;
+}
+
+html:not([data-appearance="dark"]) #work .project-orbit-live,
+html[data-appearance="light"] #work .project-orbit-live {
+  color: #3f644d !important;
+}
+
+html:not([data-appearance="dark"]) #work .project-orbit-nebula,
+html[data-appearance="light"] #work .project-orbit-nebula {
+  background:
+    radial-gradient(circle, rgba(22, 131, 75, .13) 0%, rgba(112, 223, 161, .08) 28%, transparent 66%) !important;
+}
+
+html:not([data-appearance="dark"]) #work .project-orbit-stars,
+html[data-appearance="light"] #work .project-orbit-stars {
+  opacity: .55;
+  background-image:
+    radial-gradient(circle at 8% 38%, rgba(13, 148, 136, .52) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 17% 64%, rgba(99, 102, 241, .38) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 29% 22%, rgba(22, 131, 75, .42) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 39% 74%, rgba(22, 131, 75, .48) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 52% 14%, rgba(139, 92, 246, .38) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 68% 30%, rgba(14, 165, 233, .45) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 78% 70%, rgba(217, 119, 6, .42) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 90% 47%, rgba(13, 148, 136, .45) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 88% 20%, rgba(22, 131, 75, .36) 0 1.5px, transparent 2.5px);
+}
+
+html:not([data-appearance="dark"]) #work .project-orbit-ring--1,
+html:not([data-appearance="dark"]) #work .project-orbit-ring--2,
+html:not([data-appearance="dark"]) #work .project-orbit-ring--3,
+html:not([data-appearance="dark"]) #work .project-orbit-ring--4,
+html:not([data-appearance="dark"]) #work .project-orbit-ring--5,
+html:not([data-appearance="dark"]) #work .project-orbit-ring--6,
+html:not([data-appearance="dark"]) #work .project-orbit-ring--7,
+html:not([data-appearance="dark"]) #work .project-orbit-ring--8,
+html[data-appearance="light"] #work .project-orbit-ring--1,
+html[data-appearance="light"] #work .project-orbit-ring--2,
+html[data-appearance="light"] #work .project-orbit-ring--3,
+html[data-appearance="light"] #work .project-orbit-ring--4,
+html[data-appearance="light"] #work .project-orbit-ring--5,
+html[data-appearance="light"] #work .project-orbit-ring--6,
+html[data-appearance="light"] #work .project-orbit-ring--7,
+html[data-appearance="light"] #work .project-orbit-ring--8 {
+  border-color: rgba(22, 131, 75, .2) !important;
+  box-shadow: none !important;
+}
+
+html:not([data-appearance="dark"]) #work .project-orbit-ring--8,
+html[data-appearance="light"] #work .project-orbit-ring--8 {
+  border-color: rgba(13, 148, 136, .34) !important;
+}
+
+html:not([data-appearance="dark"]) #work .project-orbit-node,
+html[data-appearance="light"] #work .project-orbit-node {
+  border-color: rgba(22, 131, 75, .2) !important;
+  color: #183b28 !important;
+  background: rgba(255, 255, 255, .94) !important;
+  box-shadow:
+    0 8px 22px rgba(24, 80, 44, .1),
+    0 2px 6px rgba(24, 80, 44, .06),
+    inset 0 1px 0 rgba(255, 255, 255, .98) !important;
+}
+
+html:not([data-appearance="dark"]) #work .project-orbit-node:hover,
+html:not([data-appearance="dark"]) #work .project-orbit-node:focus-visible,
+html[data-appearance="light"] #work .project-orbit-node:hover,
+html[data-appearance="light"] #work .project-orbit-node:focus-visible {
+  border-color: color-mix(in srgb, var(--node-accent, #16834b) 70%, #16834b) !important;
+  box-shadow:
+    0 12px 26px rgba(22, 100, 56, .16),
+    0 0 0 2px color-mix(in srgb, var(--node-accent, #16834b) 24%, transparent) !important;
+}
+
+html:not([data-appearance="dark"]) #work .project-orbit-node.is-active,
+html[data-appearance="light"] #work .project-orbit-node.is-active {
+  border-color: color-mix(in srgb, var(--node-accent, #16834b) 78%, #0f5831) !important;
+  color: #102d1d !important;
+  background: color-mix(in srgb, var(--node-accent, #16834b) 14%, #ffffff) !important;
+  box-shadow:
+    0 12px 28px rgba(22, 100, 56, .16),
+    0 0 0 1px color-mix(in srgb, var(--node-accent, #16834b) 25%, transparent) !important;
+}
+
+html:not([data-appearance="dark"]) #work .project-orbit-node-mark,
+html[data-appearance="light"] #work .project-orbit-node-mark {
+  color: color-mix(in srgb, var(--node-accent, #16834b) 62%, #0e4a2b) !important;
+  filter: none !important;
+}
+
+html:not([data-appearance="dark"]) #work .project-orbit-core,
+html[data-appearance="light"] #work .project-orbit-core {
+  border-color: rgba(22, 131, 75, .42) !important;
+  color: #16834b !important;
+  background: radial-gradient(circle at 36% 27%, #ffffff, #e4f4ea 74%) !important;
+  box-shadow:
+    0 0 0 1px rgba(22, 131, 75, .12),
+    0 12px 34px rgba(22, 131, 75, .18),
+    inset 0 2px 10px rgba(255, 255, 255, .9) !important;
+}
+
+html:not([data-appearance="dark"]) #work .project-orbit-core-halo,
+html[data-appearance="light"] #work .project-orbit-core-halo {
+  border-color: rgba(22, 131, 75, .24) !important;
+  box-shadow: 0 0 22px rgba(22, 131, 75, .12) !important;
+}
+
+html:not([data-appearance="dark"]) #work .project-orbit-core-mark,
+html[data-appearance="light"] #work .project-orbit-core-mark {
+  color: #16834b !important;
+}
+
+html:not([data-appearance="dark"]) #work .project-orbit-core-label,
+html[data-appearance="light"] #work .project-orbit-core-label {
+  color: #1d6b42 !important;
+}
+
+html:not([data-appearance="dark"]) .project-orbit-modal-backdrop,
+html[data-appearance="light"] .project-orbit-modal-backdrop {
+  background: rgba(236, 245, 239, .74) !important;
+}
+
+html:not([data-appearance="dark"]) .project-orbit-modal,
+html[data-appearance="light"] .project-orbit-modal {
+  border-color: rgba(22, 131, 75, .24) !important;
+  color: #193b28 !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--active-project-accent, #16834b) 14%, transparent), transparent 52%),
+    linear-gradient(145deg, #ffffff, #f3faf5 75%) !important;
+  box-shadow: 0 28px 90px rgba(20, 68, 38, .18) !important;
+}
+
+html:not([data-appearance="dark"]) .project-orbit-modal-header,
+html[data-appearance="light"] .project-orbit-modal-header {
+  border-bottom-color: rgba(22, 131, 75, .14) !important;
+  background: rgba(244, 250, 246, .88) !important;
+}
+
+html:not([data-appearance="dark"]) .project-orbit-modal-eyebrow,
+html[data-appearance="light"] .project-orbit-modal-eyebrow {
+  color: #3d6b4e !important;
+}
+
+html:not([data-appearance="dark"]) .project-orbit-modal-close,
+html[data-appearance="light"] .project-orbit-modal-close {
+  border-color: rgba(22, 131, 75, .22) !important;
+  color: #183b28 !important;
+  background: #ffffff !important;
+}
+
+html:not([data-appearance="dark"]) .project-orbit-modal-scroll > h2,
+html[data-appearance="light"] .project-orbit-modal-scroll > h2 {
+  color: #173d29 !important;
+}
+
+html:not([data-appearance="dark"]) .project-orbit-modal-scroll .project-orbit-detail-badge,
+html[data-appearance="light"] .project-orbit-modal-scroll .project-orbit-detail-badge {
+  color: #16834b !important;
+}
+
+html:not([data-appearance="dark"]) .project-orbit-modal-scroll .project-orbit-tagline,
+html[data-appearance="light"] .project-orbit-modal-scroll .project-orbit-tagline {
+  color: #216b42 !important;
+}
+
+html:not([data-appearance="dark"]) .project-orbit-modal-scroll .project-orbit-overview,
+html:not([data-appearance="dark"]) .project-orbit-modal-scroll .project-orbit-detail-grid p,
+html:not([data-appearance="dark"]) .project-orbit-modal-scroll .project-orbit-highlights li,
+html[data-appearance="light"] .project-orbit-modal-scroll .project-orbit-overview,
+html[data-appearance="light"] .project-orbit-modal-scroll .project-orbit-detail-grid p,
+html[data-appearance="light"] .project-orbit-modal-scroll .project-orbit-highlights li {
+  color: #466150 !important;
+}
+
+html:not([data-appearance="dark"]) .project-orbit-modal-scroll .project-orbit-detail-grid h3,
+html:not([data-appearance="dark"]) .project-orbit-modal-scroll .project-orbit-highlights h3,
+html:not([data-appearance="dark"]) .project-orbit-modal-scroll .project-orbit-tech-section h3,
+html[data-appearance="light"] .project-orbit-modal-scroll .project-orbit-detail-grid h3,
+html[data-appearance="light"] .project-orbit-modal-scroll .project-orbit-highlights h3,
+html[data-appearance="light"] .project-orbit-modal-scroll .project-orbit-tech-section h3 {
+  color: #176c3d !important;
+}
+
+html:not([data-appearance="dark"]) .project-orbit-modal-scroll .project-orbit-scope-note,
+html[data-appearance="light"] .project-orbit-modal-scroll .project-orbit-scope-note {
+  color: #3f5c4a !important;
+  background: #edf7f0 !important;
+  border-left-color: #16834b !important;
+}
+
+html:not([data-appearance="dark"]) .project-orbit-modal-scroll .project-orbit-tech-list span,
+html[data-appearance="light"] .project-orbit-modal-scroll .project-orbit-tech-list span {
+  border-color: rgba(22, 131, 75, .2) !important;
+  color: #194d30 !important;
+  background: #eef8f1 !important;
+}
+
+html:not([data-appearance="dark"]) .project-orbit-modal-scroll .project-orbit-secondary-action,
+html[data-appearance="light"] .project-orbit-modal-scroll .project-orbit-secondary-action {
+  border-color: rgba(22, 131, 75, .28) !important;
+  color: #176c3d !important;
+  background: #f2faf4 !important;
+}
+
+/* Animation Dark Mode: keep Project Orbit translucent so the live background video shines through */
+html:not([data-appearance="light"]) body.experience-animation #work .project-orbit-showcase {
+  background: rgba(3, 10, 7, 0.24) !important;
+  border-color: rgba(112, 223, 161, 0.16) !important;
+}
+
+html:not([data-appearance="light"]) body.experience-animation #work .project-orbit-universe {
+  background:
+    radial-gradient(ellipse at 50% 51%, rgba(0, 222, 181, 0.08), transparent 44%),
+    rgba(2, 8, 5, 0.20) !important;
+}
+
