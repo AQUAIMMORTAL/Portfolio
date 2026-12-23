@@ -28,7 +28,7 @@ function Key({ size = "", accent = "" }) {
 
 export function TypingKeyboard({
   className = "",
-  autoTypeText = "PAVITHRAN26 FDE SOFTWARE ENGINEERING APPLIED AI AND RAG      ",
+  autoTypeText = "ANKIT RAJ AI AND FULL-STACK APPLIED AI AND RAG      ",
   typingSpeed = [48, 105],
   scale = 0.68,
   accentColor = "#16834b",

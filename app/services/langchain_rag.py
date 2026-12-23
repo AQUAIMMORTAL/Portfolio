@@ -23,7 +23,7 @@ class LangChainRAGService:
     """
     Official LangChain LCEL (LangChain Expression Language) RAG implementation.
     Integrates RecursiveCharacterTextSplitter, VectorStores (Chroma / PGVector),
-    Embeddings (Google Generative AI / OpenAI), and Chat Models with Pavithran's Portfolio persona.
+    Embeddings (Google Generative AI / OpenAI), and Chat Models with Ankit's Portfolio persona.
     """
 
     def __init__(self, settings: Optional[Settings] = None):

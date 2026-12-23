@@ -34,7 +34,7 @@ class InMemoryVectorStore:
 
         stopwords = {
             "what", "who", "are", "the", "is", "did", "for", "can", "you", "about", "tell",
-            "me", "how", "share", "please", "give", "pavi", "pavithran", "pavithrans",
+            "me", "how", "share", "please", "give", "ankit", "ankits",
             "in", "to", "on", "at", "of", "by", "or", "as", "it", "my", "do", "an", "be",
             "he", "his", "him", "she", "her", "was", "has", "have", "had", "does", "will",
             "and", "with", "from", "that", "this", "any", "your",
@@ -45,10 +45,10 @@ class InMemoryVectorStore:
             "phone": {"mobile", "whatsapp", "917845911687", "917397658927", "contact"},
             "mobile": {"phone", "whatsapp", "917845911687", "917397658927"},
             "number": {"mobile", "phone", "whatsapp", "917845911687", "917397658927"},
-            "email": {"mail", "pavithran26.net", "gmail.com"},
-            "mail": {"email", "pavithran26.net", "gmail.com"},
+            "email": {"mail", "ankrajzm", "gmail.com"},
+            "mail": {"email", "ankrajzm", "gmail.com"},
             "tobi": {"naruto", "assistant"},
-            "name": {"tobi", "naruto", "pavithran"},
+            "name": {"tobi", "naruto", "ankit"},
             "sattam": {"law", "tamil", "flutter", "firestore"},
             "law": {"sattam", "legal", "tamil"},
             "kalam": {"hackathon", "admission", "facility"},

@@ -48,8 +48,8 @@ def ingest_knowledge_files():
     print("=" * 60 + "\n")
 
     files_to_index = [
-        ROOT_DIR / "Pavithran_S_RAG_Knowledge_Base.md",
-        ROOT_DIR / "Pavithran_S_RAG_Knowledge_Base.docx",
+        ROOT_DIR / "Ankit_Raj_RAG_Knowledge_Base.md",
+        ROOT_DIR / "Ankit_Raj_RAG_Knowledge_Base.docx",
     ]
 
     total_chunks_indexed = 0
@@ -79,7 +79,7 @@ def ingest_knowledge_files():
         metadata = {
             "source_file": file_path.name,
             "type": file_ext.replace(".", ""),
-            "author": "Pavithran S."
+            "author": "Ankit Raj"
         }
 
         # Check if already indexed or index new

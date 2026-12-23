@@ -6,7 +6,7 @@
       "chunk_id": "Ankit_Raj_RAG_Knowledge_Base_0",
       "content": "# Ankit Raj — Portfolio RAG Knowledge Base",
       "metadata": {
-        "source_file": "Pavithran_S_RAG_Knowledge_Base.md",
+        "source_file": "Ankit_Raj_RAG_Knowledge_Base.md",
         "type": "md",
         "author": "Ankit Raj",
         "doc_id": "Ankit_Raj_RAG_Knowledge_Base",
@@ -19,7 +19,7 @@
       "chunk_id": "Ankit_Raj_RAG_Knowledge_Base_1",
       "content": "## Purpose\nPublic-safe knowledge base for Ankit Raj's portfolio RAG assistant (Tobi). Ground every answer strictly in the facts below. Do not invent missing facts, metrics, or credentials.",
       "metadata": {
-        "source_file": "Pavithran_S_RAG_Knowledge_Base.md",
+        "source_file": "Ankit_Raj_RAG_Knowledge_Base.md",
         "type": "md",
         "author": "Ankit Raj",
         "doc_id": "Ankit_Raj_RAG_Knowledge_Base",
@@ -32,7 +32,7 @@
       "chunk_id": "Ankit_Raj_RAG_Knowledge_Base_2",
       "content": "## Core Identity\n- Name: Ankit Raj\n- Role / Positioning: AI & Full-Stack Developer\n- Education Status: B.Tech in Computer Science and Engineering at Galgotias University (Expected 2029)\n- Location: Greater Noida, India\n- Availability: Open to software engineering, AI/ML, and full-stack internships\n- Email: ankrajzm@gmail.com\n- Mobile: +91 90261 74790\n- GitHub: https://github.com/Ankit-8081\n- LinkedIn: https://www.linkedin.com/in/ankit-raj",
       "metadata": {
-        "source_file": "Pavithran_S_RAG_Knowledge_Base.md",
+        "source_file": "Ankit_Raj_RAG_Knowledge_Base.md",
         "type": "md",
         "author": "Ankit Raj",
         "doc_id": "Ankit_Raj_RAG_Knowledge_Base",
@@ -45,7 +45,7 @@
       "chunk_id": "Ankit_Raj_RAG_Knowledge_Base_3",
       "content": "## Professional Summary\nAnkit Raj is a Computer Science and Engineering undergraduate at Galgotias University (Expected 2029) who builds AI agent systems, full-stack platforms, and offline-first Progressive Web Apps. He has completed virtual job simulations in Data Analytics (Deloitte Australia) and Cybersecurity (Tata Consultancy Services) via Forage, and has solved 300+ Data Structures & Algorithms problems with 1500+ ratings on LeetCode and CodeChef.",
       "metadata": {
-        "source_file": "Pavithran_S_RAG_Knowledge_Base.md",
+        "source_file": "Ankit_Raj_RAG_Knowledge_Base.md",
         "type": "md",
         "author": "Ankit Raj",
         "doc_id": "Ankit_Raj_RAG_Knowledge_Base",
@@ -58,7 +58,7 @@
       "chunk_id": "Ankit_Raj_RAG_Knowledge_Base_4",
       "content": "## Education\n- Galgotias University, Greater Noida, India — B.Tech in Computer Science and Engineering (Expected 2029).\n- HAL School — Intermediate PCM (70%), 2025.\n- HAL School — High School (84%), 2023.",
       "metadata": {
-        "source_file": "Pavithran_S_RAG_Knowledge_Base.md",
+        "source_file": "Ankit_Raj_RAG_Knowledge_Base.md",
         "type": "md",
         "author": "Ankit Raj",
         "doc_id": "Ankit_Raj_RAG_Knowledge_Base",
@@ -71,7 +71,7 @@
       "chunk_id": "Ankit_Raj_RAG_Knowledge_Base_5",
       "content": "## Virtual Experience\n### Data Analytics Job Simulation — Deloitte Australia (Forage)\n- Period: Nov 2025 (Virtual)\n- Analyzed 5,000+ records to identify KPIs for a client review, cleaning and pre-processing data with Python and Excel.\n- Built an interactive Tableau dashboard visualizing sales trends.\n\n### Cybersecurity Analyst Job Simulation — Tata Consultancy Services (Forage)\n- Period: Nov 2025 (Virtual)\n- Identified system vulnerabilities in an enterprise threat simulation and recommended controls aligned with NIST and ISO 27001.\n- Authored a security advisory outlining risk-mitigation strategies.",
       "metadata": {
-        "source_file": "Pavithran_S_RAG_Knowledge_Base.md",
+        "source_file": "Ankit_Raj_RAG_Knowledge_Base.md",
         "type": "md",
         "author": "Ankit Raj",
         "doc_id": "Ankit_Raj_RAG_Knowledge_Base",
@@ -84,7 +84,7 @@
       "chunk_id": "Ankit_Raj_RAG_Knowledge_Base_6",
       "content": "## Projects\n### FRIDAY — Desktop AI Assistant\n- Stack: Python, PyQt6, Gemini Live API, Ollama, Whisper\n- Built a voice assistant with wake-word detection, memory, image generation, and PDF handling.\n- Designed a planner–executor agent architecture with error handling and a task queue.\n- Created an offline variant using local LLMs (Ollama/LM Studio), speech-to-text, and text-to-speech.\n- GitHub: https://github.com/Ankit-8081\n\n### StockSense AI — Stock Monitoring & Prediction Platform\n- Stack: React, FastAPI, PostgreSQL, LangChain, Groq\n- Designed and scaffolded a full-stack platform with watchlists, alerts, a screener, and news.\n- Structured sentiment, technical, and prediction agents with LangChain.\n- Integrated Indian and US market data through Groww and Yahoo Finance APIs, with in-memory caching.\n- GitHub: https://github.com/Ankit-8081\n\n### Workflow Pro — Task Management PWA\n- Stack: JavaScript, Firebase, Cloud Functions, IndexedDB\n- Built an offline-first PWA with IndexedDB and Firebase real-time sync.\n- Added VAPID push notifications via Cloud Functions, a weekly analytics dashboard, and GitHub Actions CI/CD.\n- GitHub: https://github.com/Ankit-8081",
       "metadata": {
-        "source_file": "Pavithran_S_RAG_Knowledge_Base.md",
+        "source_file": "Ankit_Raj_RAG_Knowledge_Base.md",
         "type": "md",
         "author": "Ankit Raj",
         "doc_id": "Ankit_Raj_RAG_Knowledge_Base",
@@ -97,7 +97,7 @@
       "chunk_id": "Ankit_Raj_RAG_Knowledge_Base_7",
       "content": "## Technical Skills\n- Languages: Python, JavaScript, C, C++, Java, SQL, HTML, CSS\n- AI / LLM & Agents: AI Agents, LangChain, Google Gemini API, Groq, Ollama\n- Cloud & Backend: FastAPI, Firebase (Auth, Firestore, Cloud Functions), Node.js, REST APIs\n- Databases & Tools: PostgreSQL, Firestore, Git, GitHub, GitHub Actions, Tableau, Excel, VS Code\n- Core CS: Data Structures & Algorithms, Operating Systems, Database Management Systems",
       "metadata": {
-        "source_file": "Pavithran_S_RAG_Knowledge_Base.md",
+        "source_file": "Ankit_Raj_RAG_Knowledge_Base.md",
         "type": "md",
         "author": "Ankit Raj",
         "doc_id": "Ankit_Raj_RAG_Knowledge_Base",
@@ -110,7 +110,7 @@
       "chunk_id": "Ankit_Raj_RAG_Knowledge_Base_8",
       "content": "## Achievements & Certifications\n- Coding: 300+ DSA problems solved on LeetCode and CodeChef (arrays, trees, graphs, dynamic programming).\n- Coding Profiles: LeetCode and CodeChef DSA rated 1500+.\n- Certifications: Data Analytics Simulation (Deloitte), Cybersecurity Analyst Simulation (TCS), GenAI-Powered Data Analytics (TCS).",
       "metadata": {
-        "source_file": "Pavithran_S_RAG_Knowledge_Base.md",
+        "source_file": "Ankit_Raj_RAG_Knowledge_Base.md",
         "type": "md",
         "author": "Ankit Raj",
         "doc_id": "Ankit_Raj_RAG_Knowledge_Base",
@@ -123,7 +123,7 @@
       "chunk_id": "Ankit_Raj_RAG_Knowledge_Base_9",
       "content": "## Public Links & Contact\n- Mobile: +91 90261 74790\n- Email: ankrajzm@gmail.com\n- GitHub: https://github.com/Ankit-8081\n- LinkedIn: https://www.linkedin.com/in/ankit-raj",
       "metadata": {
-        "source_file": "Pavithran_S_RAG_Knowledge_Base.md",
+        "source_file": "Ankit_Raj_RAG_Knowledge_Base.md",
         "type": "md",
         "author": "Ankit Raj",
         "doc_id": "Ankit_Raj_RAG_Knowledge_Base",
@@ -136,7 +136,7 @@
       "chunk_id": "Ankit_Raj_RAG_Knowledge_Base_10",
       "content": "## Preferred Answer Style\nProfessional, confident, friendly, and concise. Match detail to the question. For technical project questions use: problem -> solution -> Ankit Raj's implementation -> technology -> outcome.",
       "metadata": {
-        "source_file": "Pavithran_S_RAG_Knowledge_Base.md",
+        "source_file": "Ankit_Raj_RAG_Knowledge_Base.md",
         "type": "md",
         "author": "Ankit Raj",
         "doc_id": "Ankit_Raj_RAG_Knowledge_Base",
@@ -149,7 +149,7 @@
       "chunk_id": "Ankit_Raj_RAG_Knowledge_Base_11",
       "content": "## Retrieval Question Examples\n- Who is Ankit Raj?\n- Tell me about Ankit Raj.\n- What projects has Ankit Raj built?\n- What are Ankit Raj's skills and certifications?",
       "metadata": {
-        "source_file": "Pavithran_S_RAG_Knowledge_Base.md",
+        "source_file": "Ankit_Raj_RAG_Knowledge_Base.md",
         "type": "md",
         "author": "Ankit Raj",
         "doc_id": "Ankit_Raj_RAG_Knowledge_Base",

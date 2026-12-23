@@ -69,7 +69,7 @@ test('RAGService.query waits cleanly when warmup is in flight and serves live an
       };
     }
     assert.equal(url, '/api/v1/rag/query');
-    assert.deepEqual(JSON.parse(options.body), { query: 'Who is Pavithran?', top_k: 4 });
+    assert.deepEqual(JSON.parse(options.body), { query: 'Who is Ankit?', top_k: 4 });
     return {
       ok: true,
       status: 200,
@@ -78,7 +78,7 @@ test('RAGService.query waits cleanly when warmup is in flight and serves live an
   });
 
   RAGService.warmup({ retries: 1, timeoutMs: 200 });
-  const response = await RAGService.query('Who is Pavithran?', 4);
+  const response = await RAGService.query('Who is Ankit?', 4);
   assert.equal(response.answer, 'Forward Deployed Engineer at OWLSure.');
   assert.deepEqual(calls, ['/api/v1/health', '/api/v1/rag/query']);
 });

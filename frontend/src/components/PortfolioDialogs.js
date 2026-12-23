@@ -383,7 +383,7 @@ export class PortfolioDialogs {
         status.textContent = '';
       } catch {
         if (request.signal.aborted) return;
-        append('assistant', 'Tobi is unavailable right now. Please try again, or explore the projects and experience sections. You can also reach Pavithran by email.');
+        append('assistant', 'Tobi is unavailable right now. Please try again, or explore the projects and experience sections. You can also reach Ankit by email.');
         status.textContent = 'Your question was not answered. Please try again.';
       } finally {
         busy = false; submit.disabled = false; transcript.setAttribute('aria-busy', 'false');

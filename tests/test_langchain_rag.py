@@ -14,20 +14,20 @@ def test_langchain_rag_service():
 
     # Ingest document using LangChain
     text = (
-        "Pavithran S. is a multi-stack Software Engineer at OWLSure / ValueMomentum. "
+        "Ankit Raj is a multi-stack Software Engineer at OWLSure / ValueMomentum. "
         "He has contributed to projects like ClanSure and GT Companion using Python, FastAPI, LangChain, and pgvector."
     )
-    res = rag.ingest_text(text=text, title="Pavithran Profile")
+    res = rag.ingest_text(text=text, title="Ankit Profile")
     assert res.chunks_indexed >= 1
-    assert res.title == "Pavithran Profile"
+    assert res.title == "Ankit Profile"
 
     # Context retrieval
-    sources = rag.retrieve_context("What projects did Pavithran work on?", top_k=2)
+    sources = rag.retrieve_context("What projects did Ankit work on?", top_k=2)
     assert len(sources) >= 1
-    assert any("ClanSure" in s.content or "Pavithran" in s.content for s in sources)
+    assert any("ClanSure" in s.content or "Ankit" in s.content for s in sources)
 
     # Answer query
-    ans = rag.answer_query("Tell me about Pavithran's stack", top_k=2)
-    assert ans.query == "Tell me about Pavithran's stack"
+    ans = rag.answer_query("Tell me about Ankit's stack", top_k=2)
+    assert ans.query == "Tell me about Ankit's stack"
     assert len(ans.sources) >= 1
     assert len(ans.answer) > 0

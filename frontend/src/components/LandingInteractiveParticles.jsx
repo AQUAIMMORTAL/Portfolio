@@ -32,7 +32,7 @@ function measureTextElement(element) {
 /**
  * Build the particle mask from the actual visible title and role coordinates.
  * This means the effect follows the existing content instead of drawing a
- * second, separately positioned "Pavithran S / FDE" title behind it.
+ * second, separately positioned "Ankit Raj / AI & Full-Stack" title behind it.
  */
 function createTextMask(width, height, heading, role) {
   const text = (item) => item ? `

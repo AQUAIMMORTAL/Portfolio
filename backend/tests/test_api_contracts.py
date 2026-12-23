@@ -53,7 +53,7 @@ def test_gemini_llm_provider_rest_and_tobi_fallback():
     from app.services.llm import GeminiLLMProvider, TOBI_GREETING
 
     provider = GeminiLLMProvider(api_key="dummy-key", model="gemini-1.5-flash", timeout_seconds=5.0)
-    assert "Tobi" in provider._build_prompt("Who are you?", [SourceChunk(content="Pavithran S is an FDE.", metadata={})])
+    assert "Tobi" in provider._build_prompt("Who are you?", [SourceChunk(content="Ankit Raj is an AI & Full-Stack Developer.", metadata={})])
 
     def fake_rest_ok(client, model_id, prompt, *, disable_thinking=True):
         return (TOBI_GREETING, None)
@@ -66,7 +66,7 @@ def test_gemini_llm_provider_rest_and_tobi_fallback():
         return (None, "http_429")
 
     provider._call_rest = fake_rest_timeout
-    greeting_fallback = provider.generate_answer("Who are you?", [SourceChunk(content="Pavithran S works at OWLSure.", metadata={})])
+    greeting_fallback = provider.generate_answer("Who are you?", [SourceChunk(content="Ankit Raj studies at Galgotias University.", metadata={})])
     assert greeting_fallback == TOBI_GREETING
 
     anime_fallback = provider.generate_answer(
@@ -91,8 +91,8 @@ def test_in_memory_vector_store_handles_dimension_mismatch_with_lexical_ranking(
     store = InMemoryVectorStore()
     store.add_chunks(
         [
-            DocumentChunk(chunk_id="c1", content="Retrieval Question Examples\n- Who is Pavithran?", metadata={}),
-            DocumentChunk(chunk_id="c2", content="Core Identity: Pavithran S. works at OWLSure, ValueMomentum.", metadata={}),
+            DocumentChunk(chunk_id="c1", content="Retrieval Question Examples\n- Who is Ankit?", metadata={}),
+            DocumentChunk(chunk_id="c2", content="Core Identity: Ankit Raj works at OWLSure, ValueMomentum.", metadata={}),
         ],
         [
             [0.5] * 4,
@@ -100,5 +100,5 @@ def test_in_memory_vector_store_handles_dimension_mismatch_with_lexical_ranking(
         ],
     )
     # 8-dim query vector vs 4-dim stored vectors
-    hits = store.query(query_embedding=[0.25] * 8, top_k=2, query_text="Who is Pavithran at OWLSure?")
+    hits = store.query(query_embedding=[0.25] * 8, top_k=2, query_text="Who is Ankit at OWLSure?")
     assert hits[0].content.startswith("Core Identity")

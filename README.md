@@ -1,4 +1,4 @@
-# 🚀 Pavithran S. — 3D Interactive Portfolio & Enterprise RAG Engine
+# 🚀 Ankit Raj — 3D Interactive Portfolio & Enterprise RAG Engine
 
 A modern full-stack portfolio and enterprise **Retrieval-Augmented Generation (RAG)** platform built with **Three.js (WebGL)**, **FastAPI**, **LangChain**, and **PostgreSQL (pgvector)** powered by **Google Gemini**.
 
