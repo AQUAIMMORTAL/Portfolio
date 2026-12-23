@@ -1,6 +1,6 @@
 # DAWN AI — FastAPI RAG Service
 
-High-performance, modular **RAG (Retrieval-Augmented Generation)** backend service powering **DAWN AI** for Pavithran S.'s portfolio.
+High-performance, modular **RAG (Retrieval-Augmented Generation)** backend service powering **DAWN AI** for Ankit Raj's portfolio.
 
 Built with **FastAPI**, **LangChain (LCEL)**, **PostgreSQL (pgvector)**, and **Google Gemini / OpenAI**.
 
@@ -25,7 +25,7 @@ backend/
 ├── requirements.txt                 # Python dependencies
 ├── .env.example                     # Environment template
 ├── .env                             # Local environment variables
-├── Pavithran_S_RAG_Knowledge_Base.md# Source knowledge document
+├── Ankit_Raj_RAG_Knowledge_Base.md  # Source knowledge document
 ├── app/
 │   ├── api/
 │   │   ├── deps.py                  # Dependency injection (RAG service)
@@ -99,7 +99,7 @@ POSTGRES_DB=postgres
 
 ### 4. Ingest Knowledge Base
 
-Index `Pavithran_S_RAG_Knowledge_Base.md` into the pgvector database:
+Index `Ankit_Raj_RAG_Knowledge_Base.md` into the pgvector database:
 
 ```bash
 python scripts/ingest_knowledge_base.py

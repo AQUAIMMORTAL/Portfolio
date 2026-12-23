@@ -1,6 +1,6 @@
 /**
  * PaperInteractive3D.js
- * Implements the authentic 3D Paper interaction physics directly on Pavithran's portfolio:
+ * Implements the authentic 3D Paper interaction physics directly on Ankit's portfolio:
  * 1. Pointer-driven specular lighting across paper fibers and text
  * 2. 3D tilt & smooth drag-to-turn inertia physics on the book volume
  * 3. Parallax suspended editorial wordmark in the background
@@ -35,7 +35,7 @@ export class PaperInteractive3D {
       bg.id = 'paper-editorial-bg';
       bg.className = 'paper-editorial-bg';
       bg.setAttribute('aria-hidden', 'true');
-      bg.innerHTML = '<h1 class="paper-giant-wordmark" id="paper-wordmark">PAVITHRAN</h1>';
+      bg.innerHTML = '<h1 class="paper-giant-wordmark" id="paper-wordmark">ANKIT</h1>';
       document.body.prepend(bg);
     }
 

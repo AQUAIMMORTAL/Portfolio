@@ -1,17 +1,17 @@
-# Pavithran-Portfolio — Agent Guidelines & Architecture Rules
+# Ankit-Portfolio — Agent Guidelines & Architecture Rules
 
 ## 1. Project Overview & Identity
-- **Owner**: Pavithran S. (Pavithran Sivanandham)
-- **Role**: Forward Deployed Engineer (FDE) / Software Engineer at OWLSure (ValueMomentum business unit)
-- **Primary Domain**: [https://www.pavithran26.net/](https://www.pavithran26.net/)
+- **Owner**: Ankit Raj
+- **Role**: AI & Full-Stack Developer
+- **Primary Domain**: [https://www.ankitraj.dev/](https://www.ankitraj.dev/)
 - **Core Experience**: 3D Interactive WebGL Portfolio & Enterprise RAG Engine (**DAWN AI**).
 
 ---
 
 ## 2. Strict Content & Profile Invariants
-- **Source of Truth**: All biography, work history, education, and links MUST strictly reflect [Pavithran_S_RAG_Knowledge_Base.md](file:///c:/Users/PavithranSivanandham/Projects/Pavithran-Portfolio/Pavithran_S_RAG_Knowledge_Base.md) and [portfolioData.js](file:///c:/Users/PavithranSivanandham/Projects/Pavithran-Portfolio/frontend/src/data/portfolioData.js).
+- **Source of Truth**: All biography, work history, education, and links MUST strictly reflect [Ankit_Raj_RAG_Knowledge_Base.md](file:///c:/Users/ACER/OneDrive/Desktop/Portfolio/Ankit_Raj_RAG_Knowledge_Base.md) and [portfolioData.js](file:///c:/Users/ACER/OneDrive/Desktop/Portfolio/frontend/src/data/portfolioData.js).
 - **No Hallucinations**: NEVER fabricate awards, company names, or personal details not documented in the ground-truth files.
-- **Official Production URL**: Always use `https://www.pavithran26.net/` for canonical links, sitemaps, OpenGraph metadata, and structured Schema.org JSON-LD data.
+- **Official Production URL**: Always use `https://www.ankitraj.dev/` for canonical links, sitemaps, OpenGraph metadata, and structured Schema.org JSON-LD data.
 
 ---
 

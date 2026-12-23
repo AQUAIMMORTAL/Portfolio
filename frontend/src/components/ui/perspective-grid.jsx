@@ -23,7 +23,7 @@ const PORTFOLIO_GRID_IMAGES = [
 ];
 
 /**
- * PerspectiveGrid: lightweight 3D perspective mosaic floor built from Pavithran's
+ * PerspectiveGrid: lightweight 3D perspective mosaic floor built from Ankit's
  * own portfolio, award, project-world, education, and certificate imagery.
  */
 export function PerspectiveGrid({ rows = 12, cols = 14, images = PORTFOLIO_GRID_IMAGES, className = "" }) {
