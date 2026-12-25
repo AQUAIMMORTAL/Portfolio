@@ -29,7 +29,7 @@ export const PROJECTS_DATA = [
       "interface": "PyQt6 + Voice"
     },
     "liveUrl": null,
-    "githubUrl": "https://github.com/Ankit-8081"
+    "githubUrl": "https://github.com/Ankit-8081/Friday"
   },
   {
     "id": "stocksense-ai",
@@ -61,7 +61,7 @@ export const PROJECTS_DATA = [
       "caching": "In-Memory"
     },
     "liveUrl": null,
-    "githubUrl": "https://github.com/Ankit-8081"
+    "githubUrl": "https://github.com/Ankit-8081/StockSense-AI"
   },
   {
     "id": "workflow-pro",
@@ -90,7 +90,104 @@ export const PROJECTS_DATA = [
       "notifications": "VAPID Push",
       "cicd": "GitHub Actions"
     },
-    "liveUrl": "https://github.com/Ankit-8081",
-    "githubUrl": "https://github.com/Ankit-8081"
+    "liveUrl": "https://ankit-8081.github.io/Workflow-Pro/",
+    "githubUrl": "https://github.com/Ankit-8081/Workflow-Pro"
+  },
+  {
+    "id": "elevate-ai",
+    "title": "Elevate AI",
+    "tagline": "AI-powered career command center with resume intelligence, interview simulation, and job aggregation.",
+    "category": "Full-Stack & Multi-Agent AI",
+    "badge": "AI Career Platform",
+    "accentColor": "#9d8df1",
+    "overview": "An end-to-end AI career platform built with React, Vite, FastAPI, LangChain, LangGraph, and Neon PostgreSQL—combining resume skill-gap analysis, roadmap generation, video interview simulation, AI resume building, and multi-platform job discovery.",
+    "challenge": "Unify fragmented career tools—resume parsing, skill-gap diagnostics, mock interviews, and job search—into one cohesive, context-aware system.",
+    "solution": "Architected a modular React and FastAPI client-server platform backed by Neon PostgreSQL and JWT/bcrypt authentication, orchestrating Groq, Gemini, Tavily, Apify, and SerpAPI via LangChain and LangGraph.",
+    "technologies": [
+      "React",
+      "Vite",
+      "FastAPI",
+      "LangChain",
+      "LangGraph",
+      "PostgreSQL",
+      "Groq",
+      "Gemini"
+    ],
+    "highlights": [
+      "Built a Resume Intelligence Engine and Career Dashboard with market readiness scoring and skill-gap analysis.",
+      "Implemented a video-based AI Interview Simulator, conversational AI Resume Builder, and Roadmap Generator.",
+      "Integrated multi-platform job aggregation (Apify, SerpAPI) and a social layer with leaderboards and messaging."
+    ],
+    "metrics": {
+      "ai": "LangChain + LangGraph",
+      "database": "Neon PostgreSQL",
+      "deployment": "Vercel + Render"
+    },
+    "liveUrl": "https://elevate-ai-one.vercel.app",
+    "githubUrl": "https://github.com/Ankit-8081/Elevate-AI"
+  },
+  {
+    "id": "finance-tracker",
+    "title": "FinanceTracker",
+    "tagline": "Encrypted browser-based personal finance PWA with bank statement import and Gemini AI assistant.",
+    "category": "Offline-First PWA & FinTech",
+    "badge": "Encrypted Finance PWA",
+    "accentColor": "#f0b86e",
+    "overview": "A personal finance Progressive Web App running in the browser with Firebase Auth, client-side AES-GCM encryption, Indian bank statement import (PDF/Excel/CSV), deep-dive analytics charts, budget planning, and a Gemini 2.0 Flash AI assistant.",
+    "challenge": "Deliver rich financial analytics, multi-bank statement parsing, and AI-assisted budgeting while ensuring sensitive transaction data stays encrypted on the client.",
+    "solution": "Implemented AES-GCM client-side encryption before Firebase sync, smart deduplicating parsers for SBI, HDFC, ICICI, Axis, and other Indian banks, interactive spending/net-worth charts, and a Gemini 2.0 Flash chat and action assistant.",
+    "technologies": [
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Firebase",
+      "PWA",
+      "Gemini AI",
+      "AES-GCM"
+    ],
+    "highlights": [
+      "Added client-side AES-GCM encryption with Firebase Auth and offline-capable PWA support across 180+ currencies.",
+      "Built statement importers with smart deduplication for SBI (PDF/Excel), HDFC, ICICI, Axis, Kotak, and more.",
+      "Created an Analytics suite (Monthly Trends, Day-of-Week Heatmap, Net Worth) and a Gemini 2.0 Flash AI Finance Assistant."
+    ],
+    "metrics": {
+      "security": "AES-GCM + Firebase",
+      "currencies": "180+ Supported",
+      "assistant": "Gemini 2.0 Flash"
+    },
+    "liveUrl": "https://ankit-8081.github.io/Finance-Tracker/",
+    "githubUrl": "https://github.com/Ankit-8081/Finance-Tracker"
+  },
+  {
+    "id": "health-consultation-platform",
+    "title": "Health Consultation Platform",
+    "tagline": "Role-based healthcare consultation system with slot booking, medical records, and secure messaging.",
+    "category": "Enterprise Java & Security",
+    "badge": "Role-Based Healthcare",
+    "accentColor": "#6ed4c8",
+    "overview": "A layered Java 17, Jakarta Servlet/JSP, and MySQL 8 healthcare consultation platform connecting patients, verified doctors, and administrators—covering appointment booking with row locking, prescriptions, health records, and secure messaging.",
+    "challenge": "Prevent double-booking and enforce strict role-based privacy across patients, doctors, and admins while maintaining an auditable clinical workflow.",
+    "solution": "Engineered a layered Filter → Servlet → Service → DAO architecture on Tomcat 10.1 and MySQL 8 with BCrypt hashing, CSRF protection, login lock-out, PreparedStatements, transactional slot booking, and 190+ unit tests.",
+    "technologies": [
+      "Java",
+      "Jakarta Servlet",
+      "JSP",
+      "MySQL",
+      "Tomcat",
+      "JDBC",
+      "JUnit 5"
+    ],
+    "highlights": [
+      "Implemented role-separated workflows for patients, doctors (with admin verification), and platform administrators.",
+      "Enforced security with BCrypt, CSRF filter, 5-attempt login lock-out, role URL filtering, and an audit log.",
+      "Added transactional appointment booking with row locking, background reminder threads, and 190+ unit tests."
+    ],
+    "metrics": {
+      "stack": "Java 17 + Tomcat 10.1",
+      "database": "MySQL 8 (JDBC)",
+      "testing": "190+ Unit Tests"
+    },
+    "liveUrl": null,
+    "githubUrl": "https://github.com/Ankit-8081/Health-Consultation-Platform"
   }
 ];
