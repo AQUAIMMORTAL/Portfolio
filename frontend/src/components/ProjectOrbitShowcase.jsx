@@ -25,18 +25,27 @@ const PROJECT_ORDER = [
   "friday-assistant",
   "stocksense-ai",
   "workflow-pro",
+  "elevate-ai",
+  "finance-tracker",
+  "health-consultation-platform",
 ];
 
 const PROJECT_ACCENTS = {
   "friday-assistant": "#70dfa1",
   "stocksense-ai": "#76d9eb",
   "workflow-pro": "#a9d978",
+  "elevate-ai": "#9d8df1",
+  "finance-tracker": "#f0b86e",
+  "health-consultation-platform": "#6ed4c8",
 };
 
 const PROJECT_ICONS = {
   "friday-assistant": Mic,
   "stocksense-ai": BarChart3,
   "workflow-pro": Activity,
+  "elevate-ai": Sparkles,
+  "finance-tracker": ShieldCheck,
+  "health-consultation-platform": HeartPulse,
 };
 
 const ORBIT_CONFIGS = [
