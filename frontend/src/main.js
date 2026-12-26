@@ -373,7 +373,12 @@ if (socialFlipMount) {
   socialFlipRoot.render(createElement(SocialFlipButton, {
     items: [
       { letter: 'C', icon: 'github', label: 'GitHub', href: profile.links.github, external: true },
-      { letter: 'O', icon: 'linkedin', label: 'LinkedIn', href: profile.links.linkedin, external: true }
+      { letter: 'O', icon: 'linkedin', label: 'LinkedIn', href: profile.links.linkedin, external: true },
+      { letter: 'N', icon: 'leetcode', label: 'LeetCode', href: profile.links.leetcode, external: true },
+      { letter: 'T', icon: 'codechef', label: 'CodeChef', href: profile.links.codechef, external: true },
+      { letter: 'A', icon: 'hackerrank', label: 'HackerRank', href: profile.links.hackerrank, external: true },
+      { letter: 'C', icon: 'atcoder', label: 'AtCoder', href: profile.links.atcoder, external: true },
+      { letter: 'T', icon: 'email', label: 'Email', href: `mailto:${profile.email}`, external: false }
     ]
   }));
 }
