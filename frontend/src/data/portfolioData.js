@@ -21,6 +21,10 @@ export const PORTFOLIO_DATA = {
   "links": {
     "github": "https://github.com/Ankit-8081",
     "linkedin": "https://www.linkedin.com/in/ankit-raj",
+    "leetcode": "https://leetcode.com/u/AQUAIMMORTAL/",
+    "codechef": "https://www.codechef.com/users/aquaimmortal",
+    "hackerrank": "https://www.hackerrank.com/profile/ankrajzm",
+    "atcoder": "https://atcoder.jp/users/Ankit_8081",
     "certifications": "#certifications"
   },
   "stats": [
