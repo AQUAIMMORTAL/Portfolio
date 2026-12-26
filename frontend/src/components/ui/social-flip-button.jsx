@@ -26,6 +26,8 @@ function SocialGlyph({ name }) {
       return <svg {...common} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M7 4H4v16h3"/><path d="m10 8 4 4-4 4"/><path d="M17 4h3v16h-3"/></svg>;
     case 'codechef':
       return <svg {...common} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 13.5h14l-1.3 6H6.3L5 13.5Z"/><path d="M8 13.5v-3a4 4 0 0 1 8 0v3"/><path d="M3 21h18"/></svg>;
+    case 'atcoder':
+      return <svg {...common} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 19 10.5 5 17 19"/><path d="M6.5 14h8"/><path d="M18 11v8"/><path d="M15 15h6"/></svg>;
     case 'geeksforgeeks':
       return <svg {...common} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 5h5v5H5zM14 14h5v5h-5z"/><path d="m10 7 4 3 0 4M7 10v4h7M14 17h-4"/></svg>;
     case 'youtube':
