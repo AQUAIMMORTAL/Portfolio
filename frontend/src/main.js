@@ -378,7 +378,7 @@ if (socialFlipMount) {
       { letter: 'T', icon: 'codechef', label: 'CodeChef', href: profile.links.codechef, external: true },
       { letter: 'A', icon: 'hackerrank', label: 'HackerRank', href: profile.links.hackerrank, external: true },
       { letter: 'C', icon: 'atcoder', label: 'AtCoder', href: profile.links.atcoder, external: true },
-      { letter: 'T', icon: 'email', label: 'Email', href: `mailto:${profile.email}`, external: false }
+      { letter: 'T', icon: 'youtube', label: 'YouTube', href: profile.links.youtube, external: true }
     ]
   }));
 }
