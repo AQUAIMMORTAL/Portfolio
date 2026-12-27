@@ -25,6 +25,7 @@ export const PORTFOLIO_DATA = {
     "codechef": "https://www.codechef.com/users/aquaimmortal",
     "hackerrank": "https://www.hackerrank.com/profile/ankrajzm",
     "atcoder": "https://atcoder.jp/users/Ankit_8081",
+    "youtube": "https://www.youtube.com/@aquaimmortal",
     "certifications": "#certifications"
   },
   "stats": [
