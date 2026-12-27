@@ -113,14 +113,14 @@ root.innerHTML = `
           <article id="experience-${index}" class="experience-timeline-card">
             <img
               class="experience-company-watermark"
-              src="${index === 0 ? 'https://owlsure.com/wp-content/uploads/2025/08/owlsure-logo.png' : '/images/experience/adhoc-softwares.svg'}"
+              src="${index === 0 ? '/images/experience/deloitte.svg' : '/images/experience/tcs.svg'}"
               alt=""
               aria-hidden="true"
               loading="eager"
               fetchpriority="high"
               decoding="async"
             >
-            <span class="experience-company-watermark-fallback" aria-hidden="true" hidden>${index === 0 ? 'OWLSure' : 'ADHOC SOFTWARES'}</span>
+            <span class="experience-company-watermark-fallback" aria-hidden="true" hidden>${index === 0 ? 'Deloitte.' : 'TCS'}</span>
             <p class="space-kicker">${html(job.period)}</p>
             <h3>${html(job.role)}</h3>
             <p class="experience-company">${html(job.company)} · ${html(job.location)}</p>
