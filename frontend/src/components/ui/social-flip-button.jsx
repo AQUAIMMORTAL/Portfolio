@@ -45,7 +45,6 @@ function SocialFlipNode({ item, index }) {
     <>
       <span className="social-flip-face social-flip-front" aria-hidden="true">{item.letter}</span>
       <span className="social-flip-face social-flip-back" aria-hidden="true"><SocialGlyph name={item.icon} /></span>
-      <span className="social-flip-tooltip" aria-hidden="true">{item.label}</span>
     </>
   );
 
@@ -60,6 +59,7 @@ function SocialFlipNode({ item, index }) {
       style={{ '--social-flip-index': index }}
     >
       <span className="social-flip-inner">{contents}</span>
+      <span className="social-flip-tooltip" aria-hidden="true">{item.label}</span>
     </a>
   );
 }
