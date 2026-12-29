@@ -264,11 +264,11 @@ root.innerHTML = `
                   ${item.location ? `<span class="recognition-plaque__dot" aria-hidden="true">·</span><span>${html(item.location)}</span>` : ''}
                 </p>
                 <p class="recognition-plaque__desc">${html(cleanDescription)}</p>
-                <div class="recognition-plaque__footer">
-                  ${isPrismiq && profile.links?.prismiq
-                    ? `<a class="recognition-plaque__cta" href="${html(profile.links.prismiq)}" target="_blank" rel="noopener noreferrer">Open PrismIQ Showcase <span aria-hidden="true">↗</span></a>`
-                    : `<span class="recognition-plaque__tag">24-Hour Hackathon · 1st Prize</span>`}
-                </div>
+                ${isPrismiq && profile.links?.prismiq ? `
+                  <div class="recognition-plaque__footer">
+                    <a class="recognition-plaque__cta" href="${html(profile.links.prismiq)}" target="_blank" rel="noopener noreferrer">Open PrismIQ Showcase <span aria-hidden="true">↗</span></a>
+                  </div>
+                ` : ''}
               </article>
             `;
           }).join('')}
