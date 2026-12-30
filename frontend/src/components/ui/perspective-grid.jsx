@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
 const PORTFOLIO_GRID_IMAGES = [
-  "/images/Pavi.jpg",
+  "/images/ankit.webp",
   "/images/Mission_Possible_group_All.jpg",
   "/images/engineering-core.webp",
   "/images/prime.png",
