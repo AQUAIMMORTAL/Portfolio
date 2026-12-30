@@ -404,7 +404,7 @@ if (animatedFooterMount) {
   animatedFooterRoot = createRoot(animatedFooterMount);
   animatedFooterRoot.render(createElement(AnimatedFooter, {
     headingLines: ['Ankit Raj'],
-    centerImage: '/images/Pavi.jpg?v=2',
+    centerImage: '/images/ankit.webp',
     leftImage: '',
     rightImage: '',
     columns: 96,
