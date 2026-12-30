@@ -317,7 +317,7 @@ root.innerHTML = `
               ${item.kind === 'image' ? `<a class="certification-view-link" href="${html(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">View original certificate <span aria-hidden="true">↗</span></a>` : item.kind === 'training' ? `<div class="certification-detail-meta"><span>Completion</span><strong>${html(item.date)}</strong></div><div class="certification-detail-meta"><span>Certificate ID</span><strong>${html(item.certificate)}</strong></div>` : `
                 ${item.date ? `<div class="certification-detail-meta"><span>Issued</span><strong>${html(item.date)}</strong></div>` : ''}
                 ${item.certificateId ? `<div class="certification-detail-meta"><span>Certificate ID</span><strong>${html(item.certificateId)}</strong></div>` : ''}
-                ${item.pdfUrl ? `<a class="certification-view-link" href="${html(item.pdfUrl)}" target="_blank" rel="noopener noreferrer">Open certificate PDF <span aria-hidden="true">↗</span></a>` : ''}
+                ${item.backgroundImage ? `<a class="certification-view-link" href="${html(item.backgroundImage)}" target="_blank" rel="noopener noreferrer">View certificate <span aria-hidden="true">↗</span></a>` : ''}
                 ${item.verifyUrl ? `<a class="certification-view-link" href="${html(item.verifyUrl)}" target="_blank" rel="noopener noreferrer">Verify credential <span aria-hidden="true">↗</span></a>` : ''}
               `}
             </div>
