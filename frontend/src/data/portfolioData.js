@@ -176,7 +176,7 @@ export const PORTFOLIO_DATA = {
       "description": "Course completion badge for Claude Code 101 from Claude Academy.",
       "pdfUrl": "/certificates/claude-code-101.pdf",
       "verifyUrl": "https://academy.claude.com/verify/7cbb221e4a551d661248f45d90ef4e5c",
-      "backgroundImage": ""
+      "backgroundImage": "/images/certifications/claude-code-101.png"
     },
     {
       "title": "Introduction to Model Context Protocol",
@@ -186,7 +186,7 @@ export const PORTFOLIO_DATA = {
       "description": "Course completion badge for Introduction to Model Context Protocol (MCP) from Claude Academy.",
       "pdfUrl": "/certificates/introduction-to-mcp.pdf",
       "verifyUrl": "https://academy.claude.com/verify/a8b306ec1f8f4d33394f619aff795b26",
-      "backgroundImage": ""
+      "backgroundImage": "/images/certifications/introduction-to-mcp.jpg"
     },
     {
       "title": "Data Analytics Job Simulation",
@@ -196,7 +196,7 @@ export const PORTFOLIO_DATA = {
       "description": "Completed practical tasks in data analysis and forensic technology via Forage.",
       "pdfUrl": "/certificates/deloitte-data-analytics-simulation.pdf",
       "verifyUrl": "",
-      "backgroundImage": ""
+      "backgroundImage": "/images/certifications/deloitte-data-analytics-simulation.png"
     },
     {
       "title": "Cybersecurity Analyst Job Simulation",
@@ -206,7 +206,7 @@ export const PORTFOLIO_DATA = {
       "description": "Completed practical tasks in IAM fundamentals, IAM strategy assessment, crafting custom IAM solutions, and platform integration.",
       "pdfUrl": "/certificates/tcs-cybersecurity-analyst-simulation.pdf",
       "verifyUrl": "",
-      "backgroundImage": ""
+      "backgroundImage": "/images/certifications/tcs-cybersecurity-analyst-simulation.png"
     },
     {
       "title": "GenAI Powered Data Analytics Job Simulation",
@@ -216,7 +216,7 @@ export const PORTFOLIO_DATA = {
       "description": "Completed practical tasks in exploratory data analysis and risk profiling, predicting delinquency with AI, business reporting, and AI-driven collections strategy.",
       "pdfUrl": "/certificates/tcs-genai-data-analytics-simulation.pdf",
       "verifyUrl": "",
-      "backgroundImage": ""
+      "backgroundImage": "/images/certifications/tcs-genai-data-analytics-simulation.png"
     },
     {
       "title": "Robotics and Controls Job Simulation",
@@ -226,7 +226,7 @@ export const PORTFOLIO_DATA = {
       "description": "Completed practical tasks in diagnosing and resolving delays in surgical robot arms and design optimization for enhanced surgical arm responsiveness.",
       "pdfUrl": "/certificates/jnj-robotics-and-controls-simulation.pdf",
       "verifyUrl": "",
-      "backgroundImage": ""
+      "backgroundImage": "/images/certifications/jnj-robotics-and-controls-simulation.png"
     },
     {
       "title": "Java (Basic)",
@@ -236,7 +236,7 @@ export const PORTFOLIO_DATA = {
       "description": "Passed the HackerRank skill certification test for Java (Basic).",
       "pdfUrl": "/certificates/hackerrank-java-basic.pdf",
       "verifyUrl": "",
-      "backgroundImage": ""
+      "backgroundImage": "/images/certifications/hackerrank-java-basic.png"
     },
     {
       "title": "Python (Basic)",
@@ -246,7 +246,7 @@ export const PORTFOLIO_DATA = {
       "description": "Passed the HackerRank skill certification test for Python (Basic).",
       "pdfUrl": "/certificates/hackerrank-python-basic.pdf",
       "verifyUrl": "",
-      "backgroundImage": ""
+      "backgroundImage": "/images/certifications/hackerrank-python-basic.png"
     },
     {
       "title": "Introduction to Career Skills in Data Analytics",
@@ -256,7 +256,7 @@ export const PORTFOLIO_DATA = {
       "description": "Completed LinkedIn Learning course covering Data Analytics and Tech Career Skills (2h 21m).",
       "pdfUrl": "/certificates/linkedin-career-skills-data-analytics.pdf",
       "verifyUrl": "",
-      "backgroundImage": ""
+      "backgroundImage": "/images/certifications/linkedin-career-skills-data-analytics.png"
     },
     {
       "title": "C Programming",
@@ -266,7 +266,7 @@ export const PORTFOLIO_DATA = {
       "description": "Certificate of achievement for completing C Programming on GUVI Geek Networks.",
       "pdfUrl": "/certificates/guvi-c-programming.pdf",
       "verifyUrl": "https://www.guvi.in/certificate?id=P881R0F41112S1Au76",
-      "backgroundImage": ""
+      "backgroundImage": "/images/certifications/guvi-c-programming.jpg"
     },
     {
       "title": "C programming Interview QnA",
@@ -276,7 +276,7 @@ export const PORTFOLIO_DATA = {
       "description": "Certificate of achievement for completing C programming Interview QnA on GUVI Geek Networks.",
       "pdfUrl": "/certificates/guvi-c-programming-interview-qna.pdf",
       "verifyUrl": "https://www.guvi.in/certificate?id=yF4ZTAsG74J0193615",
-      "backgroundImage": ""
+      "backgroundImage": "/images/certifications/guvi-c-programming-interview-qna.jpg"
     },
     {
       "title": "Computational Thinking",
@@ -286,7 +286,7 @@ export const PORTFOLIO_DATA = {
       "description": "Certificate of achievement for completing Computational Thinking on GUVI Geek Networks.",
       "pdfUrl": "/certificates/guvi-computational-thinking.pdf",
       "verifyUrl": "https://www.guvi.in/certificate?id=92d27D1rb67GWH6L29",
-      "backgroundImage": ""
+      "backgroundImage": "/images/certifications/guvi-computational-thinking.jpg"
     }
   ],
   "training": []
