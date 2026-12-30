@@ -9,7 +9,7 @@
       "destination": "/projects.html"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/|images/|certificates/|icons/|models/|videos/|landing-pages/).*)",
       "destination": "/index.html"
     }
   ]
