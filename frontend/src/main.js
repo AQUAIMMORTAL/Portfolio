@@ -290,10 +290,13 @@ root.innerHTML = `
         ].map((item, index) => `
           <article class="certification-card ${item.kind === 'pdf' ? 'certification-card-pdf' : item.kind === 'image' ? 'certification-card-image' : 'certification-card-training'} ${index === 0 ? 'is-active' : ''}" data-certification-card>
             <button class="certification-reveal-trigger" type="button" data-certification-trigger aria-expanded="${index === 0 ? 'true' : 'false'}" aria-controls="certification-details-${index}">
-              <div class="certification-preview ${item.kind === 'training' ? 'certification-preview-icon' : 'certification-preview-image'}" aria-hidden="true">
-                ${item.kind === 'pdf' ? `
+              <div class="certification-preview ${item.kind === 'training' || (item.kind === 'pdf' && !item.backgroundImage) ? 'certification-preview-icon' : 'certification-preview-image'}" aria-hidden="true">
+                ${item.kind === 'pdf' ? (item.backgroundImage ? `
                   <img class="certification-clean-image" src="${html(item.backgroundImage)}" alt="" loading="lazy" decoding="async">
-                ` : item.kind === 'image' ? `
+                ` : `
+                  <svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="11"/><path d="m16 26-2 17 10-5 10 5-2-17"/></svg>
+                  <span class="certification-training-mark">PDF CERTIFICATE</span>
+                `) : item.kind === 'image' ? `
                   <img class="certification-clean-image" src="${html(item.image)}" alt="" loading="lazy" decoding="async">
                 ` : `
                   <svg viewBox="0 0 48 48"><circle cx="24" cy="17" r="11"/><path d="m16 26-2 17 10-5 10 5-2-17"/></svg>
@@ -311,7 +314,12 @@ root.innerHTML = `
             </button>
             <div class="certification-details" id="certification-details-${index}" aria-hidden="${index === 0 ? 'false' : 'true'}">
               <p class="certification-description">${html(item.description || 'Original certificate record.')}</p>
-              ${item.kind === 'image' ? `<a class="certification-view-link" href="${html(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">View original certificate <span aria-hidden="true">↗</span></a>` : item.kind === 'training' ? `<div class="certification-detail-meta"><span>Completion</span><strong>${html(item.date)}</strong></div><div class="certification-detail-meta"><span>Certificate ID</span><strong>${html(item.certificate)}</strong></div>` : `<span class="certification-view-link certification-view-link-static">Anthropic certificate record</span>`}
+              ${item.kind === 'image' ? `<a class="certification-view-link" href="${html(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">View original certificate <span aria-hidden="true">↗</span></a>` : item.kind === 'training' ? `<div class="certification-detail-meta"><span>Completion</span><strong>${html(item.date)}</strong></div><div class="certification-detail-meta"><span>Certificate ID</span><strong>${html(item.certificate)}</strong></div>` : `
+                ${item.date ? `<div class="certification-detail-meta"><span>Issued</span><strong>${html(item.date)}</strong></div>` : ''}
+                ${item.certificateId ? `<div class="certification-detail-meta"><span>Certificate ID</span><strong>${html(item.certificateId)}</strong></div>` : ''}
+                ${item.pdfUrl ? `<a class="certification-view-link" href="${html(item.pdfUrl)}" target="_blank" rel="noopener noreferrer">Open certificate PDF <span aria-hidden="true">↗</span></a>` : ''}
+                ${item.verifyUrl ? `<a class="certification-view-link" href="${html(item.verifyUrl)}" target="_blank" rel="noopener noreferrer">Verify credential <span aria-hidden="true">↗</span></a>` : ''}
+              `}
             </div>
           </article>
         `).join('')}
