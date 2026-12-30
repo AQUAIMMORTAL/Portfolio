@@ -167,28 +167,127 @@ export const PORTFOLIO_DATA = {
     ]
   },
   "certifications": [],
-  "certificationsPdf": [],
-  "training": [
+  "certificationsPdf": [
     {
-      "title": "Data Analytics Simulation",
-      "organization": "Deloitte (Forage)",
-      "date": "Nov 2025",
-      "description": "Analyzed 5,000+ records to identify client KPIs using Python and Excel, and built an interactive Tableau sales dashboard.",
-      "certificate": "Deloitte Australia Virtual Experience"
+      "title": "Claude Code 101",
+      "issuer": "Claude Academy (Anthropic)",
+      "date": "Dec 24, 2026",
+      "certificateId": "7cbb221e4a551d661248f45d90ef4e5c",
+      "description": "Course completion badge for Claude Code 101 from Claude Academy.",
+      "pdfUrl": "/certificates/claude-code-101.pdf",
+      "verifyUrl": "https://academy.claude.com/verify/7cbb221e4a551d661248f45d90ef4e5c",
+      "backgroundImage": ""
     },
     {
-      "title": "Cybersecurity Analyst Simulation",
-      "organization": "Tata Consultancy Services (TCS)",
-      "date": "Nov 2025",
-      "description": "Identified system vulnerabilities in an enterprise threat simulation, recommended NIST & ISO 27001 controls, and authored a security advisory.",
-      "certificate": "TCS Virtual Experience"
+      "title": "Introduction to Model Context Protocol",
+      "issuer": "Claude Academy (Anthropic)",
+      "date": "Dec 25, 2026",
+      "certificateId": "a8b306ec1f8f4d33394f619aff795b26",
+      "description": "Course completion badge for Introduction to Model Context Protocol (MCP) from Claude Academy.",
+      "pdfUrl": "/certificates/introduction-to-mcp.pdf",
+      "verifyUrl": "https://academy.claude.com/verify/a8b306ec1f8f4d33394f619aff795b26",
+      "backgroundImage": ""
     },
     {
-      "title": "GenAI-Powered Data Analytics",
-      "organization": "Tata Consultancy Services (TCS)",
-      "date": "Completed",
-      "description": "Certification in GenAI-Powered Data Analytics.",
-      "certificate": "TCS Certification"
+      "title": "Data Analytics Job Simulation",
+      "issuer": "Deloitte (Forage)",
+      "date": "Nov 28, 2025",
+      "certificateId": "tLi6PW4wKNDXSBpzx",
+      "description": "Completed practical tasks in data analysis and forensic technology via Forage.",
+      "pdfUrl": "/certificates/deloitte-data-analytics-simulation.pdf",
+      "verifyUrl": "",
+      "backgroundImage": ""
+    },
+    {
+      "title": "Cybersecurity Analyst Job Simulation",
+      "issuer": "Tata Consultancy Services (Forage)",
+      "date": "Nov 29, 2025",
+      "certificateId": "Y7p9ukhis2FivYc79",
+      "description": "Completed practical tasks in IAM fundamentals, IAM strategy assessment, crafting custom IAM solutions, and platform integration.",
+      "pdfUrl": "/certificates/tcs-cybersecurity-analyst-simulation.pdf",
+      "verifyUrl": "",
+      "backgroundImage": ""
+    },
+    {
+      "title": "GenAI Powered Data Analytics Job Simulation",
+      "issuer": "Tata Consultancy Services (Forage)",
+      "date": "Nov 29, 2025",
+      "certificateId": "jfza4cmpJpZDLtgRR",
+      "description": "Completed practical tasks in exploratory data analysis and risk profiling, predicting delinquency with AI, business reporting, and AI-driven collections strategy.",
+      "pdfUrl": "/certificates/tcs-genai-data-analytics-simulation.pdf",
+      "verifyUrl": "",
+      "backgroundImage": ""
+    },
+    {
+      "title": "Robotics and Controls Job Simulation",
+      "issuer": "Johnson & Johnson MedTech (Forage)",
+      "date": "Dec 1, 2025",
+      "certificateId": "3wuFLKrwrG8RvsYGo",
+      "description": "Completed practical tasks in diagnosing and resolving delays in surgical robot arms and design optimization for enhanced surgical arm responsiveness.",
+      "pdfUrl": "/certificates/jnj-robotics-and-controls-simulation.pdf",
+      "verifyUrl": "",
+      "backgroundImage": ""
+    },
+    {
+      "title": "Java (Basic)",
+      "issuer": "HackerRank",
+      "date": "Jan 2, 2026",
+      "certificateId": "52CDEB7F14CB",
+      "description": "Passed the HackerRank skill certification test for Java (Basic).",
+      "pdfUrl": "/certificates/hackerrank-java-basic.pdf",
+      "verifyUrl": "",
+      "backgroundImage": ""
+    },
+    {
+      "title": "Python (Basic)",
+      "issuer": "HackerRank",
+      "date": "Jan 8, 2026",
+      "certificateId": "5BB6655710B9",
+      "description": "Passed the HackerRank skill certification test for Python (Basic).",
+      "pdfUrl": "/certificates/hackerrank-python-basic.pdf",
+      "verifyUrl": "",
+      "backgroundImage": ""
+    },
+    {
+      "title": "Introduction to Career Skills in Data Analytics",
+      "issuer": "LinkedIn Learning",
+      "date": "Nov 30, 2025",
+      "certificateId": "d5c1ff78415df8807ba8d767f26d5198509be8aadcb53bbdb93295cc8b9f363f",
+      "description": "Completed LinkedIn Learning course covering Data Analytics and Tech Career Skills (2h 21m).",
+      "pdfUrl": "/certificates/linkedin-career-skills-data-analytics.pdf",
+      "verifyUrl": "",
+      "backgroundImage": ""
+    },
+    {
+      "title": "C Programming",
+      "issuer": "GUVI | HCL",
+      "date": "Nov 11, 2025",
+      "certificateId": "P881R0F41112S1Au76",
+      "description": "Certificate of achievement for completing C Programming on GUVI Geek Networks.",
+      "pdfUrl": "/certificates/guvi-c-programming.pdf",
+      "verifyUrl": "https://www.guvi.in/certificate?id=P881R0F41112S1Au76",
+      "backgroundImage": ""
+    },
+    {
+      "title": "C programming Interview QnA",
+      "issuer": "GUVI | HCL",
+      "date": "Nov 25, 2025",
+      "certificateId": "yF4ZTAsG74J0193615",
+      "description": "Certificate of achievement for completing C programming Interview QnA on GUVI Geek Networks.",
+      "pdfUrl": "/certificates/guvi-c-programming-interview-qna.pdf",
+      "verifyUrl": "https://www.guvi.in/certificate?id=yF4ZTAsG74J0193615",
+      "backgroundImage": ""
+    },
+    {
+      "title": "Computational Thinking",
+      "issuer": "GUVI | HCL",
+      "date": "Nov 11, 2025",
+      "certificateId": "92d27D1rb67GWH6L29",
+      "description": "Certificate of achievement for completing Computational Thinking on GUVI Geek Networks.",
+      "pdfUrl": "/certificates/guvi-computational-thinking.pdf",
+      "verifyUrl": "https://www.guvi.in/certificate?id=92d27D1rb67GWH6L29",
+      "backgroundImage": ""
     }
-  ]
+  ],
+  "training": []
 };
